@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Heart, Search, Eye, Sparkles, AlertCircle, HelpCircle, Play } from 'lucide-react';
+import { Heart, Search, Eye, AlertCircle, HelpCircle, Play } from 'lucide-react';
 import { useState } from 'react';
 import AppLayout from '@/layouts/app-layout';
 import { EnergyMaintenanceGuideDialog } from '@/components/energy-maintenance-guide-dialog';
@@ -341,7 +341,6 @@ export default function PetsIndex({
 
                                                 {score !== undefined && (
                                                     <div className="absolute bottom-3 left-3 bg-[#D4A017] text-white text-[10px] font-bold px-2 py-0.5 rounded flex items-center gap-1 shadow-xs pointer-events-none">
-                                                        <Sparkles className="h-3 w-3" />
                                                         {Math.round(score)}% Match
                                                     </div>
                                                 )}

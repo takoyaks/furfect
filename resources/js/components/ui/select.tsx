@@ -6,17 +6,44 @@ import { Select as SelectPrimitive } from "@base-ui/react/select"
 import { cn } from "@/lib/utils"
 import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from "lucide-react"
 
+function collectSelectItems(
+  children: React.ReactNode,
+  map: Record<string, React.ReactNode> = {}
+): Record<string, React.ReactNode> {
+  React.Children.forEach(children, (child) => {
+    if (!React.isValidElement(child)) {
+      return
+    }
+    const props = child.props as { value?: unknown; children?: React.ReactNode }
+    if (child.type === SelectItem && props.value !== undefined && props.value !== null) {
+      map[String(props.value)] = props.children
+      return
+    }
+    if (props?.children) {
+      collectSelectItems(props.children, map)
+    }
+  })
+  return map
+}
+
 function Select({
   onValueChange,
+  items,
+  children,
   ...props
 }: Omit<React.ComponentProps<typeof SelectPrimitive.Root>, 'onValueChange'> & {
   onValueChange?: (value: string) => void
 }) {
+  const resolvedItems = React.useMemo(() => collectSelectItems(children), [children])
+
   return (
     <SelectPrimitive.Root
+      items={items ?? resolvedItems}
       onValueChange={(val: any) => onValueChange?.(val ?? '')}
       {...props}
-    />
+    >
+      {children}
+    </SelectPrimitive.Root>
   )
 }
 
@@ -53,7 +80,7 @@ function SelectTrigger({
       data-slot="select-trigger"
       data-size={size}
       className={cn(
-        "flex w-full min-w-0 max-w-full items-center justify-between gap-2 rounded-lg border border-input bg-transparent px-3 py-2 text-sm transition-all duration-200 outline-none select-none text-left",
+        "flex w-full min-w-0 max-w-full overflow-hidden items-center justify-between gap-2 rounded-lg border border-input bg-transparent px-3 py-2 text-sm transition-all duration-200 outline-none select-none text-left",
         "hover:border-ring/50",
         "focus-visible:border-primary focus-visible:ring-[3px] focus-visible:ring-primary/20",
         "disabled:cursor-not-allowed disabled:opacity-50",
@@ -101,13 +128,13 @@ function SelectContent({
         align={align}
         alignOffset={alignOffset}
         alignItemWithTrigger={alignItemWithTrigger}
-        className="isolate z-[70]"
+        className="isolate z-[70] max-w-[calc(100vw-2rem)]"
       >
         <SelectPrimitive.Popup
           data-slot="select-content"
           data-align-trigger={alignItemWithTrigger}
           className={cn(
-            "relative isolate z-[70] max-h-(--available-height) min-w-(--anchor-width) w-auto max-w-[min(94vw,38rem)] origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-xl border border-border/60 bg-popover/98 text-popover-foreground shadow-xl backdrop-blur-md",
+            "relative isolate z-[70] max-h-[min(var(--available-height),20rem)] w-(--anchor-width) max-w-[calc(100vw-2rem)] origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-xl border border-border bg-popover text-popover-foreground shadow-xl",
             "ring-1 ring-foreground/5",
             "duration-150",
             "data-[align-trigger=true]:animate-none",
@@ -121,8 +148,8 @@ function SelectContent({
           {...props}
         >
           <SelectScrollUpButton />
-          <div className="p-1.5 space-y-0.5">
-            <SelectPrimitive.List>{children}</SelectPrimitive.List>
+          <div className="w-full min-w-0 p-1.5 space-y-0.5">
+            <SelectPrimitive.List className="w-full min-w-0">{children}</SelectPrimitive.List>
           </div>
           <SelectScrollDownButton />
         </SelectPrimitive.Popup>
@@ -153,7 +180,7 @@ function SelectItem({
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        "relative flex w-full cursor-default items-center gap-2 rounded-lg py-2.5 pr-8 pl-3 text-sm outline-hidden select-none transition-colors duration-150",
+        "relative flex w-full min-w-0 overflow-hidden cursor-default items-center gap-2 rounded-lg py-2.5 pr-8 pl-3 text-sm outline-hidden select-none transition-colors duration-150",
         "hover:bg-amber-50/70 hover:text-foreground dark:hover:bg-neutral-800",
         "focus:bg-amber-50 focus:text-foreground dark:focus:bg-neutral-800",
         "data-[state=checked]:font-medium data-[state=checked]:text-[#B8860B] dark:data-[state=checked]:text-amber-400",

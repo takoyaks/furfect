@@ -2,7 +2,7 @@ import { Head, Link, usePoll } from '@inertiajs/react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { AlertCircle, Clock, Heart, MapPin, Sparkles } from 'lucide-react';
+import { AlertCircle, Clock, Heart, MapPin } from 'lucide-react';
 import AppLayout from '@/layouts/app-layout';
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
@@ -195,7 +195,6 @@ export default function MatchesIndex({
                                                     className="w-full h-full object-cover"
                                                 />
                                                 <div className="absolute top-3 left-3 bg-[#D4A017] text-white text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-xs">
-                                                    <Sparkles className="h-3 w-3" />
                                                     Recommended Match
                                                 </div>
                                                 {isNewMatch && (

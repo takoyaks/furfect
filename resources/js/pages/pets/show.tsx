@@ -2,7 +2,7 @@ import { Head, Link, router, usePage } from '@inertiajs/react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Check, ShieldAlert, Award, Calendar, Phone, Heart, Sparkles, MapPin, BadgeCheck, Zap, CheckCircle2, ArrowRight, ZoomIn, X, Eye, HelpCircle, Play, Video } from 'lucide-react';
+import { Check, ShieldAlert, Award, Calendar, Phone, Heart, MapPin, BadgeCheck, Zap, CheckCircle2, ArrowRight, ZoomIn, X, Eye, HelpCircle, Play, Video } from 'lucide-react';
 import { useState } from 'react';
 import AppLayout from '@/layouts/app-layout';
 import { DssScoreCard } from '@/components/dss-score-card';
@@ -213,7 +213,7 @@ export default function PetShow({
                                     {isApproved && (
                                         <div className="inline-flex items-center gap-1.5 bg-green-50 border border-green-200 text-green-700 text-xs font-semibold px-3 py-1 rounded-full">
                                             <BadgeCheck className="h-4 w-4 text-green-600" />
-                                            Adoption Approved — Breed &amp; Details Unlocked
+                                            Adoption Approved: Breed &amp; Details Unlocked
                                         </div>
                                     )}
                                 </div>
@@ -275,7 +275,6 @@ export default function PetShow({
                                     {totalScore !== null && (
                                         <div className="text-right">
                                             <div className="inline-flex items-center gap-1 font-black text-xl text-[#B8860B] bg-[#F5EDD7] px-3 py-1 rounded-xl border border-[#D4A017]/30 shadow-xs">
-                                                <Sparkles className="h-4 w-4" />
                                                 {totalScore}%
                                             </div>
                                             <span className="text-[10px] font-bold text-gray-500 block uppercase tracking-wider mt-0.5">DSS Match</span>

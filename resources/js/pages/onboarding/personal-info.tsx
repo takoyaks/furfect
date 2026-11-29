@@ -41,6 +41,7 @@ import {
     OTHER_OPTION_SENTINEL,
     PET_OWNERSHIP_HISTORY_OPTIONS,
     PREVIOUS_PET_HISTORY_OPTIONS,
+    formatPetOwnershipHistory,
 } from '@/lib/lifestyle-labels';
 
 interface Profile {
@@ -516,14 +517,14 @@ export default function PersonalInfo({
         <OnboardingLayout currentStep={2} ekycEnabled={ekycEnabled}>
             <Head title={ekycEnabled ? 'Step 2: Personal Information - FurFect' : 'Step 1: Personal Information - FurFect'} />
 
-            <div className="max-w-4xl mx-auto w-full space-y-5">
+            <div className="w-full space-y-5">
                 {/* Page Header Banner */}
                 <div className="bg-gradient-to-r from-[#FFFDF0] via-[#FFF78D]/30 to-[#467235]/10 border border-[#467235]/20 rounded-2xl p-5 shadow-xs">
                     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                         <div>
                             <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#283F24] bg-[#FFF78D] px-2.5 py-1 rounded-full border border-[#FFBF00]/50 mb-1.5">
                                 <ShieldCheck className="size-3.5 text-[#467235]" />
-                                {ekycEnabled ? 'Step 2 of 3 — Personal Information' : 'Step 1 of 2 — Personal Information'}
+                                {ekycEnabled ? 'Step 2 of 3: Personal Information' : 'Step 1 of 2: Personal Information'}
                             </div>
                             <h1 className="text-2xl font-bold text-[#283F24]">Adopter Profile &amp; Particulars</h1>
                             <p className="text-sm text-gray-600 mt-0.5">
@@ -532,23 +533,20 @@ export default function PersonalInfo({
                         </div>
 
                         {/* Progressive Save Indicator */}
-                        <div className="shrink-0">
-                            {saveStatus === 'saving' && (
-                                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-800 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-full">
-                                    <Loader2 className="size-3.5 animate-spin" /> Saving progress...
-                                </span>
-                            )}
-                            {saveStatus === 'saved' && (
-                                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-full">
-                                    <Cloud className="size-3.5" /> Progress saved
-                                </span>
-                            )}
-                            {saveStatus === 'idle' && (
-                                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-600 bg-white/80 border border-gray-200 px-3 py-1.5 rounded-full">
-                                    <Cloud className="size-3.5 text-[#467235]" /> Auto-save enabled
-                                </span>
-                            )}
-                        </div>
+                        {saveStatus !== 'idle' && (
+                            <div className="shrink-0">
+                                {saveStatus === 'saving' && (
+                                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-800 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-full">
+                                        <Loader2 className="size-3.5 animate-spin" /> Saving progress...
+                                    </span>
+                                )}
+                                {saveStatus === 'saved' && (
+                                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-full">
+                                        <Cloud className="size-3.5" /> Progress saved
+                                    </span>
+                                )}
+                            </div>
+                        )}
                     </div>
 
                     {/* Google Forms-style Stepper & Progress Bar */}
@@ -634,7 +632,7 @@ export default function PersonalInfo({
                 <form onSubmit={handleSubmit} className="space-y-6">
                     {/* STEP 1: Basic Particulars */}
                     {currentFormStep === 1 && (
-                        <Card className="border-[#467235]/20 shadow-xs">
+                        <Card className="border-[#467235]/20 shadow-xs py-0 gap-0">
                             <CardHeader className="bg-[#FFFDF0] border-b border-[#467235]/15 py-4 px-5">
                                 <div className="flex items-center justify-between gap-2">
                                     <CardTitle className="text-base font-bold text-[#283F24] flex items-center gap-2">
@@ -726,7 +724,7 @@ export default function PersonalInfo({
 
                     {/* STEP 2: Valid ID Verification */}
                     {currentFormStep === 2 && (
-                        <Card className="border-[#467235]/20 shadow-xs">
+                        <Card className="border-[#467235]/20 shadow-xs py-0 gap-0">
                             <CardHeader className="bg-[#FFFDF0] border-b border-[#467235]/15 py-4 px-5">
                                 <div className="flex items-center justify-between gap-2">
                                     <CardTitle className="text-base font-bold text-[#283F24] flex items-center gap-2">
@@ -1018,7 +1016,7 @@ export default function PersonalInfo({
 
                     {/* STEP 3: Pet Ownership History (Dropdowns + Statement Checkbox) */}
                     {currentFormStep === 3 && (
-                        <Card className="border-[#467235]/20 shadow-xs">
+                        <Card className="border-[#467235]/20 shadow-xs py-0 gap-0">
                             <CardHeader className="bg-[#FFFDF0] border-b border-[#467235]/15 py-4 px-5">
                                 <CardTitle className="text-base font-bold text-[#283F24] flex items-center gap-2">
                                     <PawPrint className="size-4 text-[#467235]" /> Section 3: Pet Ownership History
@@ -1119,7 +1117,7 @@ export default function PersonalInfo({
 
                     {/* STEP 4: Adoption Intentions (Dropdowns) */}
                     {currentFormStep === 4 && (
-                        <Card className="border-[#467235]/20 shadow-xs">
+                        <Card className="border-[#467235]/20 shadow-xs py-0 gap-0">
                             <CardHeader className="bg-[#FFFDF0] border-b border-[#467235]/15 py-4 px-5">
                                 <CardTitle className="text-base font-bold text-[#283F24] flex items-center gap-2">
                                     <Heart className="size-4 text-[#467235]" /> Section 4: Adoption Intentions
@@ -1189,7 +1187,7 @@ export default function PersonalInfo({
 
                     {/* STEP 5: Declaration & Review */}
                     {currentFormStep === 5 && (
-                        <Card className="border-[#467235]/20 shadow-xs bg-[#FFFDF0]/60">
+                        <Card className="border-[#467235]/20 shadow-xs bg-[#FFFDF0]/60 py-0 gap-0">
                             <CardHeader className="bg-[#FFFDF0] border-b border-[#467235]/15 py-4 px-5">
                                 <CardTitle className="text-base font-bold text-[#283F24] flex items-center gap-2">
                                     <ClipboardCheck className="size-4 text-[#467235]" /> Section 5: Review &amp; Declaration
@@ -1219,7 +1217,7 @@ export default function PersonalInfo({
                                                 Edit
                                             </button>
                                         </div>
-                                        <p className="text-gray-700 capitalize">{data.had_pets_before.replace(/_/g, ' ')}</p>
+                                        <p className="text-gray-700">{formatPetOwnershipHistory(data.had_pets_before)}</p>
                                         <p className="text-gray-500 truncate">Reason: {data.adoption_reason}</p>
                                         <p className="text-gray-500 truncate">{data.adoption_reason_text || '—'}</p>
                                     </div>
@@ -1277,7 +1275,7 @@ export default function PersonalInfo({
                     )}
 
                     {/* Wizard Footer Navigation */}
-                    <Card className="border-[#467235]/20 shadow-xs bg-[#FFFDF0]/60">
+                    <Card className="border-[#467235]/20 shadow-xs bg-[#FFFDF0]/60 py-0 gap-0">
                         <CardContent className="p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3">
                             {currentFormStep > 1 ? (
                                 <Button

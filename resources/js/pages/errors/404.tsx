@@ -22,7 +22,7 @@ export default function Error404({ status = 404 }: Error404Props) {
 
     return (
         <div className="flex min-h-screen flex-col items-center justify-between bg-background px-4 py-8 text-foreground selection:bg-amber-100 selection:text-amber-900">
-            <Head title={`${status} — Page Not Found`} />
+            <Head title={`${status} | Page Not Found`} />
 
             {/* Subtle Brand Header */}
             <header >

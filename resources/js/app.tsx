@@ -174,6 +174,8 @@ createInertiaApp({
                 return null;
             case name === 'error' || name.startsWith('errors/'):
                 return null;
+            case name.startsWith('onboarding/'):
+                return null;
             case name.startsWith('auth/'):
                 return AuthLayout;
             case name.startsWith('settings/'):

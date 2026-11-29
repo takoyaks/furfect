@@ -32,7 +32,7 @@ export const DEFAULT_AGREEMENT_CONTENT: AgreementConfig = {
     // --------------------------------------------------------------------------
     // 1. FURFECT MATCH TERMS AND CONDITIONS
     // --------------------------------------------------------------------------
-    termsTitle: 'FurFect Match Platform — Terms and Conditions',
+    termsTitle: 'FurFect Match Platform: Terms and Conditions',
     termsEffectiveDate: 'Effective Date: September 1, 2026',
     termsSections: [
         {
@@ -76,7 +76,7 @@ export const DEFAULT_AGREEMENT_CONTENT: AgreementConfig = {
     // --------------------------------------------------------------------------
     // 2. VIRAC ANIMAL SHELTER ADOPTION POLICIES
     // --------------------------------------------------------------------------
-    policiesTitle: 'Virac Animal Shelter — Adoption Policies',
+    policiesTitle: 'Virac Animal Shelter: Adoption Policies',
     policiesSubtitle: 'Municipality of Virac, Catanduanes',
     policiesSections: [
         {

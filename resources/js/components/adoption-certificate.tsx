@@ -1,5 +1,5 @@
 import React from 'react';
-import { Award, ShieldCheck, HeartHandshake, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Award, ShieldCheck, HeartHandshake, CheckCircle2 } from 'lucide-react';
 import { usePage } from '@inertiajs/react';
 import { type AdoptionPassApplication } from '@/components/adoption-pickup-pass';
 
@@ -247,7 +247,6 @@ export function AdoptionCertificate({ application, className = '', signatories }
                 <div className="border-2 border-gray-900 p-2.5 print:p-1.5 mb-2.5 print:mb-1 bg-white shadow-2xs">
                     <div className="font-bold text-[11px] print:text-[9px] uppercase tracking-wider border-b border-gray-300 pb-1 print:pb-0.5 flex items-center justify-between text-gray-800">
                         <span className="flex items-center gap-1.5">
-                            <Sparkles className="w-3 h-3 text-[#D4A017]" />
                             Official Ward Identity &amp; Physical Specifications
                         </span>
                         <span className="text-[9px] print:text-[7.5px] font-mono text-gray-500 uppercase">

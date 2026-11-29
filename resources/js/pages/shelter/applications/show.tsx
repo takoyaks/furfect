@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { Textarea } from '@/components/ui/textarea';
-import { Sparkles, Check, ShieldAlert, Award, FileText, UserCheck, Home, Phone, Mail, MapPin, Zap, Building, Tag, Cpu, Calendar, Users, ArrowRight, CheckCircle2, XCircle, ExternalLink, Eye, Clock, ShieldCheck } from 'lucide-react';
+import { Check, ShieldAlert, Award, FileText, UserCheck, Home, Phone, Mail, MapPin, Zap, Building, Tag, Cpu, Calendar, Users, ArrowRight, CheckCircle2, XCircle, ExternalLink, Eye, Clock, ShieldCheck } from 'lucide-react';
 import AppLayout from '@/layouts/app-layout';
 import { DssScoreCard } from '@/components/dss-score-card';
 import { ApplicationTimelineCard, TimelineEvent } from '@/components/application-timeline-card';
@@ -550,7 +550,7 @@ export default function ShelterApplicationShow({
                                             <div className="p-4 bg-gray-100 rounded-xl border border-gray-300 space-y-1.5 text-gray-700">
                                                 <div className="font-bold flex items-center gap-1.5 text-gray-900">
                                                     <Clock className="w-4 h-4 text-red-600" />
-                                                    Adoption Forfeited — Unclaimed
+                                                    Adoption Forfeited: Unclaimed
                                                 </div>
                                                 <p className="text-[11px] leading-relaxed">
                                                     Adopter did not pick up the pet within the scheduled deadline. Pet returned to available catalog.

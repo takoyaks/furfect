@@ -5,7 +5,6 @@ import {
     History,
     FileText,
     ShieldCheck,
-    Sparkles,
     Building,
     Tag,
     ArrowRight,
@@ -236,7 +235,6 @@ export default function AdopterHistoryPage({
 
                                                         <div className="text-right">
                                                             <span className="inline-flex items-center gap-1 text-xs font-black text-[#B8860B] bg-[#F5EDD7] px-2.5 py-1 rounded-xl border border-amber-200">
-                                                                <Sparkles className="h-3 w-3" />
                                                                 {Math.round(parseFloat(app.dss_score))}% Match
                                                             </span>
                                                         </div>
@@ -355,7 +353,6 @@ export default function AdopterHistoryPage({
 
                                                     <div className="flex flex-col items-end gap-2 shrink-0">
                                                         <span className="inline-flex items-center gap-1 text-xs font-bold text-[#B8860B] bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200">
-                                                            <Sparkles className="h-3 w-3" />
                                                             {Math.round(parseFloat(app.dss_score))}% Match
                                                         </span>
                                                         <Link

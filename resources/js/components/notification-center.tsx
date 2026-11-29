@@ -13,7 +13,6 @@ import {
     Clock,
     HeartHandshake,
     Zap,
-    Sparkles,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -51,7 +50,7 @@ const iconMap: Record<string, typeof Bell> = {
     'clock': Clock,
     'heart-handshake': HeartHandshake,
     'zap': Zap,
-    'sparkles': Sparkles,
+    'sparkles': Award,
     'bell': Bell,
 };
 

@@ -58,7 +58,7 @@ export function IdDocumentInspectorModal({
                             </DialogTitle>
                             <p className="text-xs text-gray-500 mt-0.5">
                                 {applicantName ? `${applicantName} • ` : ''}
-                                <span className="font-semibold text-gray-700">{idType}</span> — <span className="font-mono text-gray-700">{idNumber}</span>
+                                <span className="font-semibold text-gray-700">{idType}</span> &bull; <span className="font-mono text-gray-700">{idNumber}</span>
                             </p>
                         </div>
 

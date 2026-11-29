@@ -79,7 +79,7 @@ export default function AnnouncementsIndex({ config, announcements, categories =
 
     return (
         <AppLayout breadcrumbs={[{ title: 'Announcements', href: route('announcements.index') }]}>
-            <Head title="Shelter Announcements & Updates — FurFect Match" />
+            <Head title="Shelter Announcements & Updates | FurFect Match" />
 
             <div className="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8 space-y-8">
                 {/* Header Banner */}

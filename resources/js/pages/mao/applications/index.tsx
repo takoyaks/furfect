@@ -16,7 +16,6 @@ import {
     ShieldCheck,
     Check,
     X,
-    Sparkles,
     Filter,
     SlidersHorizontal,
     Layers,
@@ -1733,7 +1732,6 @@ export default function MaoApplicationIndex({
                                         className="text-[10px] text-purple-700 hover:text-purple-900 font-semibold hover:underline flex items-center gap-1 cursor-pointer"
                                         title="Restore automated compliance evaluation checks"
                                     >
-                                        <Sparkles className="size-3 text-purple-600" />
                                         <span>Re-apply Auto Checks</span>
                                     </button>
                                 </div>

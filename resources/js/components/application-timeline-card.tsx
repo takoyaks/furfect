@@ -1,6 +1,6 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Clock, CheckCircle2, XCircle, ArrowRight, ShieldCheck, UserCheck, FileText, Sparkles, Building } from 'lucide-react';
+import { Clock, CheckCircle2, XCircle, ArrowRight, ShieldCheck, UserCheck, FileText, Building } from 'lucide-react';
 
 export interface TimelineEvent {
     id: number;
@@ -51,7 +51,7 @@ export function ApplicationTimelineCard({
             case 'adopter':
                 return <UserCheck className="h-4 w-4 text-blue-600" />;
             default:
-                return <Sparkles className="h-4 w-4 text-gray-500" />;
+                return <Clock className="h-4 w-4 text-gray-500" />;
         }
     };
 

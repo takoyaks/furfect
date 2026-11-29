@@ -1,5 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
-import { ShieldCheck, Sparkles, Heart } from 'lucide-react';
+import { ShieldCheck, Heart } from 'lucide-react';
 import AppLogoIcon from '@/components/app-logo-icon';
 import { home } from '@/routes';
 import type { AuthLayoutProps } from '@/types';
@@ -70,7 +70,7 @@ export default function AuthSimpleLayout({
                             <ShieldCheck className="size-3 text-[#467235]" /> Verified Adoptions
                         </div>
                         <div className="inline-flex items-center gap-1 rounded-lg border border-neutral-200/80 bg-white/80 px-2.5 py-1 text-[11px] font-medium text-neutral-600 shadow-2xs dark:border-neutral-800 dark:bg-neutral-900/80 dark:text-neutral-400">
-                            <Sparkles className="size-3 text-[#FFBF00]" /> DSS Smart Matching
+                            DSS Smart Matching
                         </div>
                         <div className="inline-flex items-center gap-1 rounded-lg border border-neutral-200/80 bg-white/80 px-2.5 py-1 text-[11px] font-medium text-neutral-600 shadow-2xs dark:border-neutral-800 dark:bg-neutral-900/80 dark:text-neutral-400">
                             <Heart className="size-3 text-red-500" /> Free &amp; Non-Profit

@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { Textarea } from '@/components/ui/textarea';
-import { Sparkles, ShieldCheck, Check, X, FileText, User, Zap, Building, Clock, FileCheck, Tag, MapPin, CheckCircle2, XCircle, ExternalLink, Eye } from 'lucide-react';
+import { ShieldCheck, Check, X, FileText, User, Zap, Building, Clock, FileCheck, Tag, MapPin, CheckCircle2, XCircle, ExternalLink, Eye } from 'lucide-react';
 import AppLayout from '@/layouts/app-layout';
 import { DssScoreCard } from '@/components/dss-score-card';
 import { ApplicationTimelineCard, TimelineEvent } from '@/components/application-timeline-card';
@@ -332,7 +332,7 @@ export default function MaoApplicationShow({ application, dssMatch, defaultCheck
                                         <div>
                                             <span className="text-gray-400 block">Government Identification:</span>
                                             <div className="flex items-center gap-2 flex-wrap">
-                                                <span className="font-mono font-bold text-gray-900">{profile.valid_id_type} — {profile.valid_id_number}</span>
+                                                <span className="font-mono font-bold text-gray-900">{profile.valid_id_type} ({profile.valid_id_number})</span>
                                                 {profile.id_document_path && (
                                                     <button
                                                         type="button"
@@ -537,7 +537,6 @@ export default function MaoApplicationShow({ application, dssMatch, defaultCheck
                                                     className="text-[10px] text-purple-700 hover:text-purple-900 font-semibold hover:underline flex items-center gap-1 cursor-pointer"
                                                     title="Restore automated compliance evaluation checks"
                                                 >
-                                                    <Sparkles className="size-3 text-purple-600" />
                                                     <span>Re-apply Auto Checks</span>
                                                 </button>
                                             </div>

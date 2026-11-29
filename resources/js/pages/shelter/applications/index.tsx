@@ -1460,21 +1460,21 @@ export default function ShelterApplicationIndex({
             {/* Shelter Screening & Workflow Handoff Modal */}
             {selectedApplication && (
                 <Dialog open={isScreeningModalOpen} onOpenChange={setIsScreeningModalOpen}>
-                    <DialogContent className="sm:max-w-2xl bg-white p-6 rounded-2xl max-h-[90vh] overflow-y-auto">
-                        <DialogHeader className="space-y-1 pb-3 border-b border-gray-100 text-left pr-8">
-                            <DialogTitle className="text-base font-bold text-gray-900 uppercase tracking-tight">
+                    <DialogContent className="sm:max-w-2xl bg-white p-4 sm:p-6 rounded-2xl max-h-[90dvh] overflow-y-auto overflow-x-hidden flex flex-col w-full box-border">
+                        <DialogHeader className="space-y-1 pb-3 border-b border-gray-100 text-left pr-8 min-w-0">
+                            <DialogTitle className="text-base font-bold text-gray-900 uppercase tracking-tight break-words">
                                 Shelter Screening Action &amp; Workflow Handoff
                             </DialogTitle>
-                            <DialogDescription className="text-xs text-gray-500">
+                            <DialogDescription className="text-xs text-gray-500 break-words">
                                 Applicant: <strong className="text-gray-800">{selectedApplication.adopter.name}</strong> &bull; Pet: <strong className="text-gray-800">{selectedApplication.pet.name}</strong> (Ref: <span className="font-mono text-gray-700">{selectedApplication.reference_number}</span>)
                             </DialogDescription>
                         </DialogHeader>
 
-                        <form onSubmit={handleDecisionSubmit} className="space-y-4 pt-2 text-left">
-                            <div className="space-y-2">
+                        <form onSubmit={handleDecisionSubmit} className="space-y-4 pt-2 text-left w-full max-w-full min-w-0">
+                            <div className="space-y-2 w-full max-w-full min-w-0">
                                 <Label className="text-xs font-bold text-gray-700">Screening Outcome *</Label>
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                                    <label className={`flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition ${
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full min-w-0">
+                                    <label className={`flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition w-full min-w-0 box-border ${
                                         decisionData.decision === 'suitable'
                                             ? 'bg-emerald-50 border-emerald-400'
                                             : 'bg-white border-gray-200 hover:bg-gray-50'
@@ -1485,19 +1485,19 @@ export default function ShelterApplicationIndex({
                                             value="suitable"
                                             checked={decisionData.decision === 'suitable'}
                                             onChange={(e) => setDecisionData('decision', e.target.value)}
-                                            className="mt-0.5 text-[#D4A017]"
+                                            className="mt-0.5 shrink-0 text-[#D4A017]"
                                         />
-                                        <div className="text-xs">
-                                            <span className="font-bold text-emerald-950">
+                                        <div className="text-xs min-w-0 flex-1">
+                                            <span className="font-bold text-emerald-950 block break-words">
                                                 Endorse as Suitable
                                             </span>
-                                            <span className="text-[11px] text-emerald-800 block mt-0.5">
+                                            <span className="text-[11px] text-emerald-800 block mt-0.5 break-words">
                                                 Passes screening. Hands off to MAO for statutory compliance.
                                             </span>
                                         </div>
                                     </label>
 
-                                    <label className={`flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition ${
+                                    <label className={`flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition w-full min-w-0 box-border ${
                                         decisionData.decision === 'not_suitable'
                                             ? 'bg-red-50 border-red-400'
                                             : 'bg-white border-gray-200 hover:bg-gray-50'
@@ -1508,13 +1508,13 @@ export default function ShelterApplicationIndex({
                                             value="not_suitable"
                                             checked={decisionData.decision === 'not_suitable'}
                                             onChange={(e) => setDecisionData('decision', e.target.value)}
-                                            className="mt-0.5 text-[#D4A017]"
+                                            className="mt-0.5 shrink-0 text-[#D4A017]"
                                         />
-                                        <div className="text-xs">
-                                            <span className="font-bold text-red-950">
+                                        <div className="text-xs min-w-0 flex-1">
+                                            <span className="font-bold text-red-950 block break-words">
                                                 Mark as Not Suitable
                                             </span>
-                                            <span className="text-[11px] text-red-800 block mt-0.5">
+                                            <span className="text-[11px] text-red-800 block mt-0.5 break-words">
                                                 Disapproves request and releases pet back into shelter catalog.
                                             </span>
                                         </div>
@@ -1531,19 +1531,19 @@ export default function ShelterApplicationIndex({
                                 error={decisionErrors.notes}
                             />
 
-                            <div className="flex items-center justify-end gap-2 pt-3 border-t border-gray-100 flex-wrap">
+                            <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2 pt-3 border-t border-gray-100 flex-wrap w-full">
                                 <Button
                                     type="button"
                                     variant="outline"
                                     onClick={() => setIsScreeningModalOpen(false)}
-                                    className="text-xs h-9 px-3.5 rounded-lg cursor-pointer"
+                                    className="w-full sm:w-auto text-xs h-9 px-3.5 rounded-lg cursor-pointer"
                                 >
                                     Cancel
                                 </Button>
                                 <Button
                                     type="submit"
                                     disabled={processing}
-                                    className="bg-[#D4A017] hover:bg-[#B8860B] text-white font-bold text-xs h-9 px-4 rounded-lg transition cursor-pointer"
+                                    className="w-full sm:w-auto bg-[#D4A017] hover:bg-[#B8860B] text-white font-bold text-xs h-9 px-4 rounded-lg transition cursor-pointer"
                                 >
                                     {processing ? 'Submitting Decision...' : 'Record Decision & Execute Handoff'}
                                 </Button>

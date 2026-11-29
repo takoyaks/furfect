@@ -11,7 +11,7 @@ import {
     DialogTitle,
     DialogDescription,
 } from '@/components/ui/dialog';
-import { Sparkles, Check, X, ExternalLink, Eye, ShieldCheck, Clock, CheckCircle2, XCircle, AlertTriangle } from 'lucide-react';
+import { Check, X, ExternalLink, Eye, ShieldCheck, Clock, CheckCircle2, XCircle, AlertTriangle } from 'lucide-react';
 import AppLayout from '@/layouts/app-layout';
 import { IdDocumentInspectorModal } from '@/components/id-document-inspector-modal';
 import { IdentityVerificationReport } from '@/components/identity-verification-report';
@@ -237,7 +237,6 @@ export default function AdminApplicationShow({
                         <Card className="border-gray-200 shadow-md">
                             <CardHeader className="bg-gray-50/50">
                                 <CardTitle className="text-sm font-bold text-gray-800 flex items-center gap-1">
-                                    <Sparkles className="h-4.5 w-4.5 text-[#D4A017]" />
                                     DSS Score Snapshot
                                 </CardTitle>
                             </CardHeader>
@@ -311,7 +310,7 @@ export default function AdminApplicationShow({
                                         <div>
                                             <span className="text-gray-400 block">Valid ID Verification</span>
                                             <div className="flex items-center gap-2 flex-wrap">
-                                                <span className="font-semibold text-gray-700">{profile.valid_id_type} — {profile.valid_id_number}</span>
+                                                <span className="font-semibold text-gray-700">{profile.valid_id_type} ({profile.valid_id_number})</span>
                                                 {profile.id_document_path && (
                                                     <button
                                                         type="button"
@@ -530,7 +529,7 @@ export default function AdminApplicationShow({
                                 <CardHeader className="p-4 pb-2 border-b border-red-200">
                                     <CardTitle className="text-sm font-bold text-red-900 flex items-center gap-1.5">
                                         <Clock className="h-4 w-4 text-red-600" />
-                                        Adoption Forfeited — Unclaimed
+                                        Adoption Forfeited: Unclaimed
                                     </CardTitle>
                                 </CardHeader>
                                 <CardContent className="p-4 space-y-2 text-xs text-red-800">
@@ -616,7 +615,6 @@ export default function AdminApplicationShow({
                                     className="text-[10px] text-purple-700 hover:text-purple-900 font-semibold hover:underline flex items-center gap-1 cursor-pointer"
                                     title="Restore automated compliance evaluation checks"
                                 >
-                                    <Sparkles className="size-3 text-purple-600" />
                                     <span>Re-apply Auto Checks</span>
                                 </button>
                             </div>

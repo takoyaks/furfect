@@ -333,7 +333,7 @@ export default function LifestyleQuiz({
         <OnboardingLayout currentStep={3} ekycEnabled={ekycEnabled}>
             <Head title={ekycEnabled ? 'Step 3: Lifestyle Compatibility Quiz - FurFect' : 'Step 2: Lifestyle Compatibility Quiz - FurFect'} />
 
-            <div className="max-w-4xl mx-auto w-full space-y-5">
+            <div className="w-full space-y-5">
                 {/* Locked Profile Alert */}
                 {isLocked && (
                     <Alert className="bg-[#FFF78D]/60 border-[#FFBF00] text-[#283F24]">
@@ -353,7 +353,7 @@ export default function LifestyleQuiz({
                         <div>
                             <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#283F24] bg-[#FFF78D] px-2.5 py-1 rounded-full border border-[#FFBF00]/50 mb-1.5">
                                 <Activity className="size-3.5 text-[#467235]" />
-                                {ekycEnabled ? 'Step 3 of 3 — Lifestyle Compatibility Assessment' : 'Step 2 of 2 — Lifestyle Compatibility Assessment'}
+                                {ekycEnabled ? 'Step 3 of 3: Lifestyle Compatibility Assessment' : 'Step 2 of 2: Lifestyle Compatibility Assessment'}
                             </div>
                             <h1 className="text-2xl font-bold text-[#283F24]">Tell Us About Your Lifestyle</h1>
                             <p className="text-sm text-gray-600 mt-0.5">
@@ -361,7 +361,7 @@ export default function LifestyleQuiz({
                             </p>
                         </div>
 
-                        {!isLocked && (
+                        {!isLocked && saveStatus !== 'idle' && (
                             <div className="shrink-0">
                                 {saveStatus === 'saving' && (
                                     <span className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-800 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-full">
@@ -371,11 +371,6 @@ export default function LifestyleQuiz({
                                 {saveStatus === 'saved' && (
                                     <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-full">
                                         <Cloud className="size-3.5" /> Progress saved
-                                    </span>
-                                )}
-                                {saveStatus === 'idle' && (
-                                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-600 bg-white/80 border border-gray-200 px-3 py-1.5 rounded-full">
-                                        <Cloud className="size-3.5 text-[#467235]" /> Auto-save enabled
                                     </span>
                                 )}
                             </div>
@@ -425,7 +420,7 @@ export default function LifestyleQuiz({
                 <form onSubmit={handleSubmit} className="space-y-6">
                     {/* STEP 1: Living Situation (Weight badge hidden) */}
                     {currentFormStep === 1 && (
-                        <Card className="border-[#467235]/20 shadow-xs">
+                        <Card className="border-[#467235]/20 shadow-xs py-0 gap-0">
                             <CardHeader className="bg-[#FFFDF0] border-b border-[#467235]/15 py-4 px-5">
                                 <CardTitle className="text-base font-bold text-[#283F24] flex items-center gap-2">
                                     <Home className="size-4 text-[#467235]" /> Section 1: Living Situation
@@ -482,7 +477,7 @@ export default function LifestyleQuiz({
 
                     {/* STEP 2: Daily Lifestyle (Occupation moved here + New Daily Schedule choices) */}
                     {currentFormStep === 2 && (
-                        <Card className="border-[#467235]/20 shadow-xs">
+                        <Card className="border-[#467235]/20 shadow-xs py-0 gap-0">
                             <CardHeader className="bg-[#FFFDF0] border-b border-[#467235]/15 py-4 px-5">
                                 <CardTitle className="text-base font-bold text-[#283F24] flex items-center gap-2">
                                     <Activity className="size-4 text-[#467235]" /> Section 2: Daily Lifestyle
@@ -562,7 +557,7 @@ export default function LifestyleQuiz({
 
                     {/* STEP 3: Household */}
                     {currentFormStep === 3 && (
-                        <Card className="border-[#467235]/20 shadow-xs">
+                        <Card className="border-[#467235]/20 shadow-xs py-0 gap-0">
                             <CardHeader className="bg-[#FFFDF0] border-b border-[#467235]/15 py-4 px-5">
                                 <CardTitle className="text-base font-bold text-[#283F24] flex items-center gap-2">
                                     <Users className="size-4 text-[#467235]" /> Section 3: Household
@@ -633,7 +628,7 @@ export default function LifestyleQuiz({
 
                     {/* STEP 4: Financial Capacity & Experience */}
                     {currentFormStep === 4 && (
-                        <Card className="border-[#467235]/20 shadow-xs">
+                        <Card className="border-[#467235]/20 shadow-xs py-0 gap-0">
                             <CardHeader className="bg-[#FFFDF0] border-b border-[#467235]/15 py-4 px-5">
                                 <CardTitle className="text-base font-bold text-[#283F24] flex items-center gap-2">
                                     <Briefcase className="size-4 text-[#467235]" /> Section 4: Financial Capacity &amp; Experience
@@ -677,7 +672,7 @@ export default function LifestyleQuiz({
 
                     {/* STEP 5: Health Considerations (Statement Checkboxes) */}
                     {currentFormStep === 5 && (
-                        <Card className="border-[#467235]/20 shadow-xs">
+                        <Card className="border-[#467235]/20 shadow-xs py-0 gap-0">
                             <CardHeader className="bg-[#FFFDF0] border-b border-[#467235]/15 py-4 px-5">
                                 <CardTitle className="text-base font-bold text-[#283F24] flex items-center gap-2">
                                     <Heart className="size-4 text-[#467235]" /> Section 5: Health Considerations
@@ -716,7 +711,7 @@ export default function LifestyleQuiz({
 
                     {/* STEP 6: Pet Preferences & Final Submit */}
                     {currentFormStep === 6 && (
-                        <Card className="border-[#467235]/20 shadow-xs">
+                        <Card className="border-[#467235]/20 shadow-xs py-0 gap-0">
                             <CardHeader className="bg-[#FFFDF0] border-b border-[#467235]/15 py-4 px-5">
                                 <CardTitle className="text-base font-bold text-[#283F24] flex items-center gap-2">
                                     <PawPrint className="size-4 text-[#467235]" /> Section 6: Pet Preferences
@@ -804,7 +799,7 @@ export default function LifestyleQuiz({
                     )}
 
                     {/* BOTTOM FULL-WIDTH: Action Footer */}
-                    <Card className="border-[#467235]/20 shadow-xs bg-[#FFFDF0]/60">
+                    <Card className="border-[#467235]/20 shadow-xs bg-[#FFFDF0]/60 py-0 gap-0">
                         <CardContent className="p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3">
                             {currentFormStep > 1 ? (
                                 <Button

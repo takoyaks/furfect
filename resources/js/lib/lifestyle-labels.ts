@@ -54,6 +54,22 @@ export const PET_OWNERSHIP_HISTORY_OPTIONS = [
     { value: 'never', label: 'Never owned a pet (First-time adopter)' },
 ] as const;
 
+export function formatPetOwnershipHistory(value?: string | null): string {
+    if (!value) {
+        return '—';
+    }
+
+    const match = PET_OWNERSHIP_HISTORY_OPTIONS.find((opt) => opt.value === value);
+
+    if (match) {
+        return match.label;
+    }
+
+    const formatted = value.replace(/_/g, ' ').trim();
+
+    return formatted.charAt(0).toUpperCase() + formatted.slice(1);
+}
+
 export const PREVIOUS_PET_HISTORY_OPTIONS = [
     'Still living happily with me / my family',
     'Passed away due to old age / natural causes',

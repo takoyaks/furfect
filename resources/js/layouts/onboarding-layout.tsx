@@ -18,7 +18,7 @@ export default function OnboardingLayout({ children, currentStep, ekycEnabled = 
     const completedStepClass = `${theme.accentBg} ${theme.accentText} border border-current/20 font-medium`;
 
     return (
-        <div className="min-h-screen bg-[#FDFCF7] flex flex-col justify-between selection:bg-current selection:text-white">
+        <div className="min-h-dvh w-full overflow-x-clip bg-[#FDFCF7] flex flex-col justify-between selection:bg-[#FFF78D] selection:text-[#283F24]">
             {/* Dynamic Fullscreen Header with Centered Step Progress */}
             <header className="border-b border-gray-200/80 bg-white/95 backdrop-blur-md sticky top-0 z-50 shadow-xs w-full">
                 <div className="w-full px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-center">
@@ -81,7 +81,7 @@ export default function OnboardingLayout({ children, currentStep, ekycEnabled = 
             </header>
 
             {/* Main Content Area - Full-screen dynamic adjustable */}
-            <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 py-6 max-w-7xl 2xl:max-w-[1600px] mx-auto flex flex-col justify-start">
+            <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 py-6 max-w-5xl mx-auto flex flex-col justify-start">
                 {children}
             </main>
 
@@ -89,7 +89,7 @@ export default function OnboardingLayout({ children, currentStep, ekycEnabled = 
             <footer className="border-t border-[#467235]/10 bg-white/60 py-4 text-center text-xs text-gray-500">
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4">
                     <div className="flex items-center justify-center gap-1.5">
-                        <span>FurFect Match &copy; {new Date().getFullYear()} — Virac Animal Shelter Adoption System</span>
+                        <span>FurFect Match &copy; {new Date().getFullYear()} &bull; Virac Animal Shelter Adoption System</span>
                         <Cat className="h-3.5 w-3.5 text-[#467235] fill-[#FFBF00] inline" />
                     </div>
                     <span className="hidden sm:inline text-gray-300">&bull;</span>

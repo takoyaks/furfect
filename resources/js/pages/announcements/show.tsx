@@ -46,7 +46,7 @@ export default function AnnouncementShow({ config, announcement, recentAnnouncem
                 { title: announcement.title, href: route('announcements.show', announcement.id) },
             ]}
         >
-            <Head title={`${announcement.title} — Shelter Announcements`} />
+            <Head title={`${announcement.title} | Shelter Announcements`} />
 
             <div className="max-w-5xl mx-auto py-8 px-4 sm:px-6 lg:px-8 space-y-8">
                 {/* Back Button & Share */}

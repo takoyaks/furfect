@@ -135,13 +135,13 @@ export function AuditRemarksSelector({
     const isShelter = mode === 'shelter';
 
     return (
-        <div className={`space-y-2 ${className}`}>
-            <div className="flex items-center justify-between">
-                <Label htmlFor={id} className="text-xs font-bold text-gray-700 dark:text-gray-300">
+        <div className={`space-y-2 w-full max-w-full min-w-0 box-border ${className}`}>
+            <div className="flex items-center justify-between flex-wrap gap-1.5 min-w-0">
+                <Label htmlFor={id} className="text-xs font-bold text-gray-700 dark:text-gray-300 break-words">
                     {defaultLabel} {isRequired && <span className="text-red-500 font-bold">*</span>}
                 </Label>
                 {isRequired && (
-                    <span className="text-[10px] text-amber-600 dark:text-amber-400 font-medium">Required for approval</span>
+                    <span className="text-[10px] text-amber-600 dark:text-amber-400 font-medium shrink-0">Required for approval</span>
                 )}
             </div>
 
@@ -171,12 +171,12 @@ export function AuditRemarksSelector({
             </Select>
 
             {error && (
-                <p className="text-[11px] text-red-500 font-medium">{error}</p>
+                <p className="text-[11px] text-red-500 font-medium break-words">{error}</p>
             )}
 
             {/* Show Textbox when 'others' is selected */}
             {selectedOption === 'others' && (
-                <div className="pt-1 animate-in fade-in-50 duration-200 space-y-1">
+                <div className="pt-1 animate-in fade-in-50 duration-200 space-y-1 w-full max-w-full min-w-0">
                     <Textarea
                         value={customText}
                         onChange={handleCustomTextChange}
@@ -190,12 +190,12 @@ export function AuditRemarksSelector({
                                     ? "Specify reasons why applicant or environment was found not suitable..."
                                     : "Specify clear statutory or welfare reasons for disapproval to notify applicant...")
                         }
-                        className={`text-xs bg-white dark:bg-neutral-800 ${
+                        className={`w-full max-w-full min-w-0 text-xs bg-white dark:bg-neutral-800 ${
                             isShelter ? 'focus:ring-[#D4A017]' : 'focus:ring-purple-500'
                         } ${error ? 'border-red-400 ring-1 ring-red-400' : ''}`}
                         autoFocus
                     />
-                    <p className="text-[10px] text-gray-400 italic">
+                    <p className="text-[10px] text-gray-400 italic break-words">
                         {isShelter
                             ? "Custom remarks will be officially logged in the shelter screening record and application timeline."
                             : "Custom remarks will be officially logged in the application audit trail and timeline."}

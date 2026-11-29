@@ -1,7 +1,7 @@
 import { Link, usePage } from '@inertiajs/react';
 import { 
     LayoutGrid, 
-    Sparkles, 
+    Award, 
     Heart, 
     FileCheck, 
     FolderGit2, 
@@ -204,7 +204,7 @@ export function AppSidebar() {
                     {
                         title: 'My Matches',
                         href: route('matches.index'),
-                        icon: Sparkles,
+                        icon: Award,
                     },
                     {
                         title: 'My Application',

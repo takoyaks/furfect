@@ -9,7 +9,7 @@ import {
     DialogClose,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { Zap, Sparkles, HeartHandshake, ShieldCheck, HelpCircle } from 'lucide-react';
+import { Zap, HeartHandshake, ShieldCheck, HelpCircle } from 'lucide-react';
 
 interface EnergyMaintenanceGuideDialogProps {
     open: boolean;
@@ -104,7 +104,7 @@ export function EnergyMaintenanceGuideDialog({
                     <div className="space-y-3 pt-2 border-t border-gray-100 dark:border-neutral-800">
                         <div className="flex items-center gap-2">
                             <div className="h-7 w-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center">
-                                <Sparkles className="h-4 w-4" />
+                                <HeartHandshake className="h-4 w-4" />
                             </div>
                             <div>
                                 <h3 className="text-sm font-bold text-gray-900 dark:text-neutral-100">Maintenance &amp; Grooming Scale</h3>

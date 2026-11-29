@@ -1,7 +1,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
-import { Sparkles, CheckCircle2, AlertTriangle, Zap, ShieldCheck, Home, HeartHandshake, Award, Users, Activity, Stethoscope } from 'lucide-react';
+import { CheckCircle2, AlertTriangle, Zap, ShieldCheck, Home, HeartHandshake, Award, Users, Activity, Stethoscope } from 'lucide-react';
 import { useThemeTemplate } from '@/hooks/use-theme-template';
 import { cn } from '@/lib/utils';
 
@@ -120,7 +120,6 @@ export function DssScoreCard({ dss, compact = false }: { dss: DssMatchScoreData 
                 <div className="flex items-center justify-between flex-wrap gap-3">
                     <div className="space-y-1">
                         <div className="flex items-center gap-2">
-                            <Sparkles className={cn("h-5 w-5", theme.iconText)} />
                             <CardTitle className="text-lg font-bold text-gray-900">
                                 8-Factor DSS Compatibility Score
                             </CardTitle>

@@ -23,7 +23,7 @@ export default function About({ config }: Props) {
 
     return (
         <AppLayout breadcrumbs={[{ title: 'About Us', href: route('about') }]}>
-            <Head title="About Us — Virac Animal Shelter & FurFect Match" />
+            <Head title="About Us | Virac Animal Shelter & FurFect Match" />
 
             <div className="max-w-5xl mx-auto py-8 px-4 space-y-12">
                 {/* Hero Banner */}

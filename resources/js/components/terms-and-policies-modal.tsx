@@ -29,8 +29,8 @@ export function TermsAndPoliciesModal({ trigger, defaultTab = 'terms' }: Props) 
                     {trigger}
                 </span>
             )}
-            <DialogContent className="max-w-2xl h-[85vh] flex flex-col p-0 gap-0 overflow-hidden">
-                <DialogHeader className="px-6 pt-6 pb-0 shrink-0">
+            <DialogContent className="sm:max-w-2xl h-[85vh] max-h-[85dvh] flex flex-col p-0 gap-0 overflow-hidden bg-white">
+                <DialogHeader className="px-6 pt-6 pb-0 pr-12 shrink-0">
                     <DialogTitle className="text-lg font-bold text-gray-900">Terms &amp; Policies</DialogTitle>
                 </DialogHeader>
 
@@ -56,7 +56,7 @@ export function TermsAndPoliciesModal({ trigger, defaultTab = 'terms' }: Props) 
                 </div>
 
                 {/* Scrollable content */}
-                <div className="flex-1 overflow-y-auto px-6 py-4 text-sm text-gray-700 space-y-4">
+                <div className="flex-1 min-h-0 overflow-y-auto px-6 py-4 text-sm text-gray-700 space-y-4">
                     {activeTab === 'terms' && (
                         <>
                             <h3 className="font-bold text-base text-gray-900">

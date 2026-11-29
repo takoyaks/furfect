@@ -156,7 +156,7 @@ export default function Builder({ config, templates }: Props) {
 
     return (
         <AppLayout breadcrumbs={[{ title: 'Content & Pages', href: '#' }, { title: 'Landing Builder', href: route('admin.cms.builder.index') }]}>
-            <Head title="Landing Page Builder — Admin Panel" />
+            <Head title="Landing Page Builder | Admin Panel" />
 
             <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
                 {/* Builder Header */}

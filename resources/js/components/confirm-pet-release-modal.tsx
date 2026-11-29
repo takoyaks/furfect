@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useForm } from '@inertiajs/react';
-import { CheckCircle2, ShieldCheck, AlertTriangle, Dog, User, Calendar, MapPin, ClipboardCheck, Sparkles, X } from 'lucide-react';
+import { CheckCircle2, ShieldCheck, AlertTriangle, Dog, User, Calendar, MapPin, ClipboardCheck, X } from 'lucide-react';
 import {
     Dialog,
     DialogContent,

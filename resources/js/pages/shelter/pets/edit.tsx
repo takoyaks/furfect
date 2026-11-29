@@ -9,7 +9,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { RichTextEditor } from '@/components/rich-text-editor';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { ArrowLeft, Upload, X, Check, Dog, Cat, Sparkles, ShieldAlert, HeartHandshake, Tag, MapPin, Cpu, Calendar, PawPrint, ImagePlus, Camera, Trash2, Video, Film, Play, Loader2 } from 'lucide-react';
+import { ArrowLeft, Upload, X, Check, Dog, Cat, ShieldAlert, HeartHandshake, Tag, MapPin, Cpu, Calendar, PawPrint, ImagePlus, Camera, Trash2, Video, Film, Play, Loader2 } from 'lucide-react';
 import { CameraCaptureModal } from '@/components/camera-capture-modal';
 import { validateAndProcessVideo, formatVideoDuration } from '@/lib/video-helper';
 
@@ -256,7 +256,7 @@ export default function EditPet({ pet, shelters = [] }: { pet: Pet; shelters: Sh
                     </Link>
                     <div>
                         <h1 className="text-2xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
-                            Edit Pet Listing <Sparkles className="w-5 h-5 text-[#D4A017]" />
+                            Edit Pet Listing
                         </h1>
                         <p className="text-sm text-gray-500 dark:text-neutral-400">
                             Update pet profile, status, and photos for {pet.name}.
@@ -798,7 +798,7 @@ export default function EditPet({ pet, shelters = [] }: { pet: Pet; shelters: Sh
                                                     
                                                     {p.is_primary && !isMarkedForDeletion && (
                                                         <span className="absolute top-2 left-2 bg-[#D4A017] text-white text-[10px] font-bold px-2 py-0.5 rounded-md shadow-sm flex items-center gap-1">
-                                                            <Sparkles className="size-3" /> Primary
+                                                            Primary
                                                         </span>
                                                     )}
 

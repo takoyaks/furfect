@@ -2,7 +2,7 @@ import { Head, Link, usePage } from '@inertiajs/react';
 import AppLayout from '@/layouts/app-layout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button, buttonVariants } from '@/components/ui/button';
-import { Sparkles, Heart, ArrowRight, ShieldCheck, Calendar, Users, Home as HomeIcon, CheckCircle2, Megaphone, HelpCircle, FileCheck, Clock, Award, AlertCircle } from 'lucide-react';
+import { Heart, ArrowRight, ShieldCheck, Calendar, Users, Home as HomeIcon, CheckCircle2, Megaphone, HelpCircle, FileCheck, Clock, Award, AlertCircle } from 'lucide-react';
 import { AppFooter } from '@/components/app-footer';
 import { cn } from '@/lib/utils';
 import { getTheme } from '@/lib/theme-templates';
@@ -112,7 +112,7 @@ export default function Home({ config, featuredPets = [], announcements = [], st
     ];
 
     const steps = config?.how_it_works_steps?.length ? config.how_it_works_steps : defaultSteps;
-    const icons = [FileCheck, Sparkles, Heart, ShieldCheck];
+    const icons = [FileCheck, CheckCircle2, Heart, ShieldCheck];
 
     return (
         <AppLayout breadcrumbs={[{ title: 'Home', href: route('dashboard') }]}>
@@ -205,7 +205,6 @@ export default function Home({ config, featuredPets = [], announcements = [], st
                         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                             <div className="lg:col-span-7 space-y-6">
                                 <div className={`inline-flex items-center gap-2 ${theme.heroBadge} px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider`}>
-                                    <Sparkles className="h-3.5 w-3.5" />
                                     Virac Animal Shelter Adoption Portal
                                 </div>
                                 <h1 className="text-3xl md:text-5xl font-extrabold text-gray-900 tracking-tight leading-tight">

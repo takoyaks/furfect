@@ -2,7 +2,7 @@ import { Head, Link } from '@inertiajs/react';
 import AppLayout from '@/layouts/app-layout';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Sparkles, ShieldCheck, Heart, FileCheck, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ShieldCheck, Heart, FileCheck, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { AppFooter } from '@/components/app-footer';
 import { getTheme } from '@/lib/theme-templates';
 
@@ -44,11 +44,11 @@ export default function HowItWorks({ config }: Props) {
     ];
 
     const steps = config?.how_it_works_steps?.length ? config.how_it_works_steps : defaultSteps;
-    const icons = [FileCheck, Sparkles, Heart, ShieldCheck];
+    const icons = [FileCheck, CheckCircle2, Heart, ShieldCheck];
 
     return (
         <AppLayout breadcrumbs={[{ title: 'How It Works', href: route('how-it-works') }]}>
-            <Head title="How It Works — FurFect Match" />
+            <Head title="How It Works | FurFect Match" />
 
             <div className="max-w-6xl mx-auto py-8 px-4 space-y-12">
                 {/* Hero Header */}

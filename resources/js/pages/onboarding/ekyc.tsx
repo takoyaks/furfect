@@ -96,13 +96,13 @@ export default function OnboardingEkyc({
         <OnboardingLayout currentStep={1}>
             <Head title="Step 1: eKYC Identity Verification - FurFect" />
 
-            <div className="space-y-6 w-full max-w-5xl mx-auto">
+            <div className="space-y-6 w-full">
                 {/* Header Banner */}
                 <div className="bg-gradient-to-r from-[#FFFDF0] via-[#FFF78D]/30 to-[#467235]/10 border border-[#467235]/20 rounded-2xl p-5 shadow-xs">
                     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                         <div>
                             <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#283F24] bg-[#FFF78D] px-2.5 py-1 rounded-full border border-[#FFBF00]/50 mb-1.5">
-                                <ShieldCheck className="size-3.5 text-[#467235]" /> Step 1 of 3 — eKYC & Identity Verification (Required)
+                                <ShieldCheck className="size-3.5 text-[#467235]" /> Step 1 of 3: eKYC &amp; Identity Verification (Required)
                             </div>
                             <h1 className="text-2xl font-bold text-[#283F24]">Adopter Identity Verification</h1>
                             <p className="text-sm text-gray-600 mt-0.5">

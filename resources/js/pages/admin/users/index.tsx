@@ -21,7 +21,6 @@ import {
     Trash2, 
     Eye, 
     EyeOff, 
-    Sparkles,
     Copy,
     Check,
     Users,
@@ -1287,7 +1286,6 @@ export default function AdminUsers({
                                     onClick={generateSecurePassword}
                                     className="text-xs h-7 px-2.5 text-amber-700 border-amber-200 bg-amber-50 hover:bg-amber-100 hover:text-amber-800 flex items-center gap-1.5"
                                 >
-                                    <Sparkles className="size-3.5" />
                                     Generate Strong Password
                                 </Button>
                             </div>

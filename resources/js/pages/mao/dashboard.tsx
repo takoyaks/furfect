@@ -346,7 +346,7 @@ export default function MaoDashboard({
                                     Municipal Animal Welfare &amp; Statutory Analytics
                                 </h1>
                                 <p className="text-xs text-gray-600 mt-0.5">
-                                    Virac Municipal Agriculture Office — Regulatory oversight &amp; compliance analytics (RA 8485 &amp; RA 9482).
+                                    Virac Municipal Agriculture Office: Regulatory oversight &amp; compliance analytics (RA 8485 &amp; RA 9482).
                                 </p>
                             </div>
                         </div>

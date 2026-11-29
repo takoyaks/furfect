@@ -2,7 +2,7 @@ import { Head, Link, router, usePage } from '@inertiajs/react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Check, X, ClipboardList, ShieldAlert, Award, FileCheck, Clock, MapPin, Phone, Calendar, ArrowRight, Sparkles, Building, QrCode, Tag, HeartHandshake, Zap, Users, Printer, ShieldCheck } from 'lucide-react';
+import { Check, X, ClipboardList, ShieldAlert, Award, FileCheck, Clock, MapPin, Phone, Calendar, ArrowRight, Building, Tag, HeartHandshake, Zap, Users, Printer, ShieldCheck } from 'lucide-react';
 import AppLayout from '@/layouts/app-layout';
 import { ApplicationTimelineCard, TimelineEvent } from '@/components/application-timeline-card';
 import { DssScoreCard } from '@/components/dss-score-card';
@@ -169,7 +169,7 @@ export default function ApplicationStatus({
 
     return (
         <AppLayout breadcrumbs={[{ title: 'My Application', href: '#' }]}>
-            <Head title={`Application Status — ${application.reference_number}`} />
+            <Head title={`Application Status (${application.reference_number})`} />
 
             <div className="max-w-5xl mx-auto py-8 px-4 sm:px-6 space-y-8 print:hidden">
                 {/* ── 1. Pet & Application Banner ────────────────────────────────── */}
@@ -184,7 +184,6 @@ export default function ApplicationStatus({
                                     <h2 className="text-2xl font-black text-gray-900">{application.pet.name}</h2>
                                     {application.fast_track_eligible && (
                                         <Badge className="bg-emerald-600 text-white text-[10px] gap-1 font-bold">
-                                            <Sparkles className="h-3 w-3" />
                                             Fast-Track
                                         </Badge>
                                     )}
@@ -453,7 +452,7 @@ export default function ApplicationStatus({
                                     <div>
                                         <div className="text-xs font-bold uppercase tracking-wider text-green-700">Official Municipal Certificate</div>
                                         <CardTitle className="text-xl font-black text-gray-900">
-                                            Adoption Approved — Pickup Pass Issued
+                                            Adoption Approved: Pickup Pass Issued
                                         </CardTitle>
                                     </div>
                                 </div>
@@ -470,77 +469,70 @@ export default function ApplicationStatus({
                             </div>
                         </CardHeader>
 
-                        <CardContent className="p-6 space-y-6">
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                                <div className="md:col-span-2 space-y-4">
-                                    <p className="text-sm text-gray-700 leading-relaxed">
-                                        Congratulations! The <strong>Municipal Agriculture Office (MAO)</strong> has officially verified and approved your adoption application for <strong>{application.pet.name}</strong> under the <strong>Animal Welfare Act (RA 8485)</strong> and <strong>Anti-Rabies Act (RA 9482)</strong>.
-                                    </p>
+                        <CardContent className="p-6 space-y-4">
+                            <p className="text-sm text-gray-700 leading-relaxed">
+                                Congratulations! The <strong>Municipal Agriculture Office (MAO)</strong> has officially verified and approved your adoption application for <strong>{application.pet.name}</strong> under the <strong>Animal Welfare Act (RA 8485)</strong> and <strong>Anti-Rabies Act (RA 9482)</strong>.
+                            </p>
 
-                                    <div className="bg-white border border-green-200 rounded-2xl p-5 space-y-3 shadow-xs">
-                                        <h4 className="font-bold text-sm text-gray-900 flex items-center gap-1.5">
-                                            <Calendar className="h-4 w-4 text-[#D4A017]" />
-                                            7-Day Pet Pickup Schedule &amp; Instructions
-                                        </h4>
-                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-gray-600">
-                                            <div className="p-3 bg-amber-50/50 rounded-xl border border-amber-200/50 space-y-1">
-                                                <span className="font-bold text-gray-700 block">Pickup Deadline:</span>
-                                                <span className="font-bold text-[#B8860B] text-sm">
-                                                    {application.pickup_deadline_at
-                                                        ? new Date(application.pickup_deadline_at).toLocaleDateString()
-                                                        : 'Within 7 Days of Approval'}
+                            <div className="bg-white border border-green-200 rounded-2xl p-5 space-y-3 shadow-xs">
+                                <h4 className="font-bold text-sm text-gray-900 flex items-center gap-1.5">
+                                    <Calendar className="h-4 w-4 text-[#D4A017]" />
+                                    7-Day Pet Pickup Schedule &amp; Instructions
+                                </h4>
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-gray-600">
+                                    <div className="p-3 bg-amber-50/50 rounded-xl border border-amber-200/50 space-y-1">
+                                        <span className="font-bold text-gray-700 block">Pickup Deadline:</span>
+                                        <span className="font-bold text-[#B8860B] text-sm">
+                                            {application.pickup_deadline_at
+                                                ? new Date(application.pickup_deadline_at).toLocaleDateString()
+                                                : 'Within 7 Days of Approval'}
+                                        </span>
+                                    </div>
+                                    <div className="p-3 bg-gray-50 rounded-xl border border-gray-200 space-y-1">
+                                        <span className="font-bold text-gray-700 block">Pickup Facility:</span>
+                                        <span>{application.pet.shelter.name} &bull; {application.pet.shelter.location}</span>
+                                    </div>
+                                    <div className="p-3 bg-theme-light rounded-xl border border-theme/20 space-y-1 sm:col-span-2">
+                                        <span className="font-bold text-theme-hover block">Designated Animal Housing Location:</span>
+                                        <div className="flex items-center gap-2 flex-wrap">
+                                            <span className="font-semibold text-gray-800 flex items-center gap-1">
+                                                <MapPin className="h-3.5 w-3.5 text-theme shrink-0" />
+                                                {application.pet.housing_area || 'Main Shelter Bay'}
+                                            </span>
+                                            {application.pet.tag_number && (
+                                                <span className="inline-flex items-center gap-1 rounded-md bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-[#B8860B]">
+                                                    <Tag className="h-3 w-3 shrink-0" />
+                                                    Collar Tag: {application.pet.tag_number}
                                                 </span>
-                                            </div>
-                                            <div className="p-3 bg-gray-50 rounded-xl border border-gray-200 space-y-1">
-                                                <span className="font-bold text-gray-700 block">Pickup Facility:</span>
-                                                <span>{application.pet.shelter.name} &bull; {application.pet.shelter.location}</span>
-                                            </div>
-                                            <div className="p-3 bg-theme-light rounded-xl border border-theme/20 space-y-1 sm:col-span-2">
-                                                <span className="font-bold text-theme-hover block">Designated Animal Housing Location:</span>
-                                                <div className="flex items-center gap-2 flex-wrap">
-                                                    <span className="font-semibold text-gray-800 flex items-center gap-1">
-                                                        <MapPin className="h-3.5 w-3.5 text-theme shrink-0" />
-                                                        {application.pet.housing_area || 'Main Shelter Bay'}
-                                                    </span>
-                                                    {application.pet.tag_number && (
-                                                        <span className="inline-flex items-center gap-1 rounded-md bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-[#B8860B]">
-                                                            <Tag className="h-3 w-3 shrink-0" />
-                                                            Collar Tag: {application.pet.tag_number}
-                                                        </span>
-                                                    )}
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div className="pt-2 border-t border-gray-100 text-xs text-gray-600 space-y-1.5">
-                                            <span className="font-bold text-gray-800 block">What to Bring upon Pickup:</span>
-                                            <ul className="list-disc pl-5 space-y-1">
-                                                <li>Your valid government-issued ID matching this application.</li>
-                                                <li>Your Application Reference (<strong>{application.reference_number}</strong>).</li>
-                                                <li>A secure pet crate / carrier (for cats) or a collar &amp; leash (for dogs).</li>
-                                                {pricingEnabled && parseFloat(application.pet.adoption_fee) > 0 && (
-                                                    <li>Adoption Fee: <strong>₱{parseFloat(application.pet.adoption_fee).toLocaleString()}</strong> in cash (in-person only).</li>
-                                                )}
-                                            </ul>
+                                            )}
                                         </div>
                                     </div>
                                 </div>
 
-                                <div className="space-y-4 flex flex-col justify-between bg-white border border-green-200 rounded-2xl p-5 text-center shadow-xs">
-                                    <div className="space-y-2">
-                                        <div className="w-16 h-16 rounded-2xl bg-green-50 text-green-700 flex items-center justify-center mx-auto border border-green-200">
-                                            <QrCode className="h-8 w-8" />
-                                        </div>
-                                        <h5 className="font-bold text-sm text-gray-900">Official Municipal Pass</h5>
-                                        <p className="text-[11px] text-gray-500">Present this reference screen to Virac Animal Shelter staff during pet turnover.</p>
-                                    </div>
-                                    <Link
-                                        href={route('pets.show', application.pet.id)}
-                                        className={cn(buttonVariants({ variant: 'outline' }), "w-full text-xs font-semibold border-green-300 text-green-800 hover:bg-green-50")}
-                                    >
-                                        View Unlocked Pet Details &rarr;
-                                    </Link>
+                                <div className="pt-2 border-t border-gray-100 text-xs text-gray-600 space-y-1.5">
+                                    <span className="font-bold text-gray-800 block">What to Bring upon Pickup:</span>
+                                    <ul className="list-disc pl-5 space-y-1">
+                                        <li>Your valid government-issued ID matching this application.</li>
+                                        <li>Your Application Reference (<strong>{application.reference_number}</strong>).</li>
+                                        <li>A secure pet crate / carrier (for cats) or a collar &amp; leash (for dogs).</li>
+                                        {pricingEnabled && parseFloat(application.pet.adoption_fee) > 0 && (
+                                            <li>Adoption Fee: <strong>₱{parseFloat(application.pet.adoption_fee).toLocaleString()}</strong> in cash (in-person only).</li>
+                                        )}
+                                    </ul>
                                 </div>
+                            </div>
+
+                            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white border border-green-200 rounded-2xl p-4 shadow-xs">
+                                <div className="space-y-0.5">
+                                    <h5 className="font-bold text-sm text-gray-900">Official Municipal Pass</h5>
+                                    <p className="text-xs text-gray-500">Present this reference screen to Virac Animal Shelter staff during pet turnover.</p>
+                                </div>
+                                <Link
+                                    href={route('pets.show', application.pet.id)}
+                                    className={cn(buttonVariants({ variant: 'outline' }), "w-full sm:w-auto shrink-0 text-xs font-semibold border-green-300 text-green-800 hover:bg-green-50")}
+                                >
+                                    View Unlocked Pet Details &rarr;
+                                </Link>
                             </div>
                         </CardContent>
                     </Card>
@@ -556,7 +548,7 @@ export default function ApplicationStatus({
                                 </div>
                                 <div>
                                     <CardTitle className="text-base font-bold text-red-900">
-                                        Adoption Forfeited — Pickup Window Expired
+                                        Adoption Forfeited: Pickup Window Expired
                                     </CardTitle>
                                     <CardDescription className="text-xs text-red-700">
                                         The 7-day pickup deadline for this approved application has elapsed
@@ -595,7 +587,7 @@ export default function ApplicationStatus({
                                 </div>
                                 <div>
                                     <CardTitle className="text-base font-bold text-red-900">
-                                        Application Review Decision — Disapproved
+                                        Application Review Decision: Disapproved
                                     </CardTitle>
                                     <CardDescription className="text-xs text-red-700">
                                         Review assessed compatibility constraints under municipal shelter criteria
@@ -643,7 +635,6 @@ export default function ApplicationStatus({
                             <div className="flex items-center justify-between flex-wrap gap-2">
                                 <div className="space-y-1">
                                     <div className="flex items-center gap-2">
-                                        <Sparkles className="h-5 w-5 text-[#D4A017]" />
                                         <CardTitle className="text-base font-bold text-gray-900">
                                             Recommended Compatible Matches for You
                                         </CardTitle>
@@ -669,7 +660,6 @@ export default function ApplicationStatus({
                                                     <img src={recPhoto} alt={rec.pet.name} className="w-full h-full object-cover" />
                                                     <div className="absolute top-2 right-2">
                                                         <span className="inline-flex items-center gap-1 font-black text-xs text-[#B8860B] bg-white/95 px-2 py-0.5 rounded-lg shadow-sm border border-amber-200">
-                                                            <Sparkles className="h-3 w-3" />
                                                             {Math.round(rec.total_score)}% Match
                                                         </span>
                                                     </div>

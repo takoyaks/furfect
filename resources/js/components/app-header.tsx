@@ -1,5 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
-import { Home as HomeIcon, Heart, Sparkles, FileCheck, HelpCircle, Info, Menu, Award } from 'lucide-react';
+import { Home as HomeIcon, Heart, FileCheck, HelpCircle, Info, Menu, Award } from 'lucide-react';
 import { NotificationCenter } from '@/components/notification-center';
 import AppLogo from '@/components/app-logo';
 import AppLogoIcon from '@/components/app-logo-icon';
@@ -64,7 +64,7 @@ export function AppHeader({ breadcrumbs = [] }: Props) {
               {
                   title: 'My Matches',
                   href: route('matches.index'),
-                  icon: Sparkles,
+                  icon: Award,
               },
             //   {
             //       title: 'How It Works',

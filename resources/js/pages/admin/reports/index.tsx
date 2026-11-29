@@ -3,7 +3,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { 
-    FileText, Download, Check, X, ShieldAlert, Award, 
+    FileText, Download, Check, X, ShieldAlert, 
     Percent, Activity, Dog, Cat, ArrowUpDown 
 } from 'lucide-react';
 import AppLayout from '@/layouts/app-layout';
@@ -338,81 +338,110 @@ export default function AdminReports({
                     </div>
                 )}
 
-                {/* Double columns: Shelter Registry and Recent Finalized Adoptions */}
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 pt-2">
-                    
+                {/* Stacked full-width sections: Shelter Registry and Recent Finalized Adoptions */}
+                <div className="space-y-6 pt-2">
                     {/* Shelter stats */}
-                    <div className="lg:col-span-2 space-y-4">
-                        <Card className="border-gray-200 shadow-sm">
-                            <CardHeader className="pb-3 border-b border-gray-100">
-                                <CardTitle className="text-sm font-bold text-gray-800">Shelters Registry Summary</CardTitle>
-                                <CardDescription className="text-xs">Capacity and catalog statistics across partner animal shelters.</CardDescription>
-                            </CardHeader>
-                            <CardContent className="p-0 overflow-x-auto">
+                    <Card className="border-gray-200 shadow-sm">
+                        <CardHeader className="pb-3 border-b border-gray-100">
+                            <CardTitle className="text-sm font-bold text-gray-800">Shelters Registry Summary</CardTitle>
+                            <CardDescription className="text-xs">Capacity and catalog statistics across partner animal shelters.</CardDescription>
+                        </CardHeader>
+                        <CardContent className="p-0 overflow-x-auto">
+                            <table className="w-full text-xs text-left">
+                                <thead className="bg-gray-50/50 text-gray-500 font-semibold border-b border-gray-100">
+                                    <tr>
+                                        <th className="p-3">Shelter Name</th>
+                                        <th className="p-3">Location</th>
+                                        <th className="p-3 text-center">Active Pets</th>
+                                        <th className="p-3 text-center">Total Registered</th>
+                                        <th className="p-3 text-center">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-gray-100 text-gray-700">
+                                    {shelters.map(shelter => (
+                                        <tr key={shelter.id} className="hover:bg-gray-50/20 transition">
+                                            <td className="p-3 font-semibold">{shelter.name}</td>
+                                            <td className="p-3 text-gray-500">{shelter.location}</td>
+                                            <td className="p-3 text-center font-bold text-green-700">{shelter.active_pets_count}</td>
+                                            <td className="p-3 text-center text-gray-500">{shelter.total_pets_count}</td>
+                                            <td className="p-3 text-center">
+                                                <span className={`px-2 py-0.5 rounded text-[9px] font-bold uppercase ${
+                                                    shelter.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
+                                                }`}>
+                                                    {shelter.status}
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </CardContent>
+                    </Card>
+
+                    {/* Recent adoptions success list */}
+                    <Card className="border-gray-200 shadow-sm">
+                        <CardHeader className="pb-3 border-b border-gray-100">
+                            <CardTitle className="text-sm font-bold text-gray-800">
+                                Recent Finalized Adoptions
+                            </CardTitle>
+                            <CardDescription className="text-xs">
+                                Latest approved matches successfully placed.
+                            </CardDescription>
+                        </CardHeader>
+                        <CardContent className="p-0 overflow-x-auto max-h-[26rem] overflow-y-auto">
+                            {recentAdoptions.length === 0 ? (
+                                <p className="p-4 text-xs text-gray-400">No finalized adoptions recorded yet.</p>
+                            ) : (
                                 <table className="w-full text-xs text-left">
-                                    <thead className="bg-gray-50/50 text-gray-500 font-semibold border-b border-gray-100">
+                                    <thead className="bg-gray-50/50 text-gray-500 font-semibold border-b border-gray-100 sticky top-0">
                                         <tr>
-                                            <th className="p-3">Shelter Name</th>
-                                            <th className="p-3">Location</th>
-                                            <th className="p-3 text-center">Active Pets</th>
-                                            <th className="p-3 text-center">Total Registered</th>
+                                            <th className="p-3">Reference</th>
+                                            <th className="p-3">Pet</th>
+                                            <th className="p-3">Adopter</th>
+                                            <th className="p-3">Shelter</th>
+                                            <th className="p-3 text-center">Match</th>
+                                            <th className="p-3 text-center">Date</th>
                                             <th className="p-3 text-center">Status</th>
                                         </tr>
                                     </thead>
                                     <tbody className="divide-y divide-gray-100 text-gray-700">
-                                        {shelters.map(shelter => (
-                                            <tr key={shelter.id} className="hover:bg-gray-50/20 transition">
-                                                <td className="p-3 font-semibold">{shelter.name}</td>
-                                                <td className="p-3 text-gray-500">{shelter.location}</td>
-                                                <td className="p-3 text-center font-bold text-green-700">{shelter.active_pets_count}</td>
-                                                <td className="p-3 text-center text-gray-500">{shelter.total_pets_count}</td>
-                                                <td className="p-3 text-center">
-                                                    <span className={`px-2 py-0.5 rounded text-[9px] font-bold uppercase ${
-                                                        shelter.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
-                                                    }`}>
-                                                        {shelter.status}
-                                                    </span>
-                                                </td>
-                                            </tr>
-                                        ))}
+                                        {recentAdoptions.map((app) => {
+                                            const finalizedDate = app.resolved_at || app.submitted_at;
+
+                                            return (
+                                                <tr key={app.id} className="hover:bg-gray-50/20 transition">
+                                                    <td className="p-3 font-mono text-gray-500 whitespace-nowrap">
+                                                        {app.reference_number}
+                                                    </td>
+                                                    <td className="p-3 font-semibold text-gray-800">
+                                                        {app.pet?.name || 'Pet'}
+                                                        {app.pet?.species && (
+                                                            <span className="ml-1.5 text-[10px] font-normal text-gray-400 capitalize">
+                                                                ({app.pet.species})
+                                                            </span>
+                                                        )}
+                                                    </td>
+                                                    <td className="p-3 text-gray-700">{app.adopter?.name || 'N/A'}</td>
+                                                    <td className="p-3 text-gray-500">{app.pet?.shelter?.name || 'N/A'}</td>
+                                                    <td className="p-3 text-center font-bold text-[#B8860B]">
+                                                        {Math.round(Number(app.dss_score || 0))}%
+                                                    </td>
+                                                    <td className="p-3 text-center text-gray-500 whitespace-nowrap">
+                                                        {finalizedDate ? new Date(finalizedDate).toLocaleDateString() : 'N/A'}
+                                                    </td>
+                                                    <td className="p-3 text-center">
+                                                        <span className="px-2 py-0.5 rounded text-[9px] font-bold uppercase bg-green-100 text-green-700">
+                                                            {app.status === 'completed' ? 'Released' : 'Approved'}
+                                                        </span>
+                                                    </td>
+                                                </tr>
+                                            );
+                                        })}
                                     </tbody>
                                 </table>
-                            </CardContent>
-                        </Card>
-                    </div>
-
-                    {/* Recent adoptions success list */}
-                    <div className="space-y-4">
-                        <Card className="border-gray-200 shadow-sm">
-                            <CardHeader className="pb-3 border-b border-gray-100">
-                                <CardTitle className="text-sm font-bold text-gray-800 flex items-center gap-1.5">
-                                    <Award className="h-4 w-4 text-green-600" />
-                                    Recent Finalized Adoptions
-                                </CardTitle>
-                                <CardDescription className="text-xs">Latest approved matches successfully placed.</CardDescription>
-                            </CardHeader>
-                            <CardContent className="p-0 divide-y divide-gray-100">
-                                {recentAdoptions.length === 0 ? (
-                                    <p className="p-4 text-xs text-gray-400">No finalized adoptions recorded yet.</p>
-                                ) : (
-                                    recentAdoptions.map(app => (
-                                        <div key={app.id} className="p-3 flex items-center justify-between text-xs gap-3 hover:bg-gray-50/40">
-                                            <div>
-                                                <div className="font-semibold text-gray-800">{app.pet?.name || 'Pet'}</div>
-                                                <div className="text-gray-400 text-[10px] mt-0.5">
-                                                    {app.adopter?.name} • {app.pet?.shelter?.name}
-                                                </div>
-                                            </div>
-                                            <span className="px-2 py-0.5 rounded bg-green-50 text-green-700 border border-green-200 font-semibold text-[10px]">
-                                                Approved
-                                            </span>
-                                        </div>
-                                    ))
-                                )}
-                            </CardContent>
-                        </Card>
-                    </div>
-
+                            )}
+                        </CardContent>
+                    </Card>
                 </div>
 
             </div>

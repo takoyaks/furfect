@@ -33,6 +33,14 @@ class PetController extends Controller
             $query->where('size', strtolower($request->input('size')));
         }
 
+        if ($request->filled('maintenance') && $request->input('maintenance') !== 'Any') {
+            $query->where('maintenance_level', strtolower($request->input('maintenance')));
+        }
+
+        if ($request->filled('color') && $request->input('color') !== 'Any') {
+            $query->where('coat_color', strtolower($request->input('color')));
+        }
+
         if ($request->filled('age') && $request->input('age') !== 'All ages') {
             $age = $request->input('age');
             if ($age === 'Puppy/Kitten (Under 1 yr)') {
@@ -63,7 +71,12 @@ class PetController extends Controller
             });
         }
 
-        $pets = $query->latest('listed_at')->paginate(12)->withQueryString();
+        $perPage = (int) $request->input('per_page', 12);
+        if (! in_array($perPage, [6, 12, 24, 48])) {
+            $perPage = 12;
+        }
+
+        $pets = $query->latest('listed_at')->paginate($perPage)->withQueryString();
 
         // Anti-breed bias: hide breed and mask breed mentions in description
         $pets->getCollection()->transform(function (Pet $pet) {
@@ -85,7 +98,10 @@ class PetController extends Controller
 
         return Inertia::render('pets/index', [
             'pets' => $pets,
-            'filters' => $request->only(['species', 'gender', 'size', 'age', 'fee', 'search']),
+            'filters' => array_merge(
+                $request->only(['species', 'gender', 'size', 'maintenance', 'color', 'age', 'fee', 'search']),
+                ['per_page' => $perPage]
+            ),
             'savedPetIds' => $savedPetIds,
             'dssScores' => $dssScores,
         ]);
@@ -112,7 +128,15 @@ class PetController extends Controller
         $pet->breed = __('Hidden');
         $pet->description = BreedMaskerService::mask((string) $originalDescription);
 
+        $isStaff = $user && $user->hasAnyRole(['admin', 'shelter_staff', 'mao_staff']);
+        $isViewOnly = $isStaff || $request->boolean('view_only');
+
         if ($user) {
+            if ($isStaff) {
+                $pet->breed = $originalBreed;
+                $pet->description = $originalDescription;
+            }
+
             $isSaved = $user->savedPets()->where('pet_id', $pet->id)->exists();
             $hasActiveApplication = $user->applications()
                 ->whereIn('status', ['pending', 'under_review', 'mao_audit'])
@@ -147,14 +171,25 @@ class PetController extends Controller
 
                 $dssData = [
                     'total_score' => $score->total_score,
-                    'living_score' => $score->living_score,
-                    'health_score' => $score->health_score,
-                    'financial_score' => $score->financial_score,
-                    'activity_score' => $score->activity_score,
-                    'household_score' => $score->household_score,
-                    'preference_score' => $score->preference_score,
+                    'lifestyle_score' => $score->lifestyle_score,
+                    'housing_score' => $score->housing_score,
+                    'care_capacity_score' => $score->care_capacity_score,
+                    'experience_score' => $score->experience_score,
+                    'other_pets_score' => $score->other_pets_score,
+                    'family_children_score' => $score->family_children_score,
+                    'age_activity_score' => $score->age_activity_score,
+                    'special_requirements_score' => $score->special_requirements_score,
+                    'breakdown_details' => $score->breakdown_details,
+                    'fast_track_eligible' => $score->fast_track_eligible,
                     'match_reasons' => $score->match_reasons,
                     'mismatch_reasons' => $score->mismatch_reasons,
+                    // Legacy support
+                    'living_score' => $score->housing_score ?? $score->living_score,
+                    'health_score' => $score->special_requirements_score ?? $score->health_score,
+                    'financial_score' => $score->care_capacity_score ?? $score->financial_score,
+                    'activity_score' => $score->lifestyle_score ?? $score->activity_score,
+                    'household_score' => $score->family_children_score ?? $score->household_score,
+                    'preference_score' => $score->age_activity_score ?? $score->preference_score,
                 ];
             }
         }
@@ -165,6 +200,8 @@ class PetController extends Controller
             'isSaved' => $isSaved,
             'hasActiveApplication' => $hasActiveApplication,
             'isApproved' => $isApproved,
+            'isViewOnly' => $isViewOnly,
+            'adoptionCooldown' => $user ? $user->getAdoptionCooldownStatus() : null,
         ]);
     }
 }

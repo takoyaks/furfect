@@ -16,6 +16,12 @@ export type FlashToast = {
 export type AuthLayoutProps = {
     children?: ReactNode;
     name?: string;
+    greeting?: string;
     title?: string;
     description?: string;
+};
+
+export type SharedTheme = {
+    template: string;
+    primary_color: string;
 };

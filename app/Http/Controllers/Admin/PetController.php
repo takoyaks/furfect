@@ -25,8 +25,13 @@ class PetController extends Controller
 
         if ($request->filled('search')) {
             $search = $request->input('search');
-            $query->where('name', 'like', "%{$search}%")
-                  ->orWhere('breed', 'like', "%{$search}%");
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                    ->orWhere('breed', 'like', "%{$search}%")
+                    ->orWhere('tag_number', 'like', "%{$search}%")
+                    ->orWhere('microchip_number', 'like', "%{$search}%")
+                    ->orWhere('housing_area', 'like', "%{$search}%");
+            });
         }
 
         $pets = $query->paginate(10)->withQueryString();
@@ -40,17 +45,27 @@ class PetController extends Controller
     }
 
     /**
-     * Delete/Archive a pet.
+     * Archive or permanently delete a pet listing.
      */
-    public function destroy(int $id): RedirectResponse
+    public function destroy(Request $request, int $id): RedirectResponse
     {
         $pet = Pet::findOrFail($id);
-        $pet->update(['status' => 'archived']);
 
-        Inertia::flash('toast', [
-            'type' => 'info',
-            'message' => __('Pet listing archived successfully.')
-        ]);
+        if ($request->input('action') === 'delete' || $request->boolean('force_delete')) {
+            $pet->delete();
+
+            Inertia::flash('toast', [
+                'type' => 'success',
+                'message' => __('Pet listing permanently deleted.'),
+            ]);
+        } else {
+            $pet->update(['status' => 'archived']);
+
+            Inertia::flash('toast', [
+                'type' => 'info',
+                'message' => __('Pet listing archived successfully.'),
+            ]);
+        }
 
         return back();
     }

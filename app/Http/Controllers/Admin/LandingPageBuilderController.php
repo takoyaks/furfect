@@ -4,9 +4,10 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\LandingPageConfig;
+use App\Services\CloudinaryService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Cache;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -50,14 +51,14 @@ class LandingPageBuilderController extends Controller
     /**
      * Update the Landing Page configuration settings.
      */
-    public function update(Request $request): RedirectResponse
+    public function update(Request $request, CloudinaryService $cloudinary): RedirectResponse
     {
         $config = LandingPageConfig::active();
 
         $validated = $request->validate([
             'template_name' => ['required', 'string', 'in:honey_warm,emerald_nature,modern_slate'],
             'hero_title' => ['required', 'string', 'max:255'],
-            'hero_subtitle' => ['required', 'string', 'max:1000'],
+            'hero_subtitle' => ['nullable', 'string', 'max:1000'],
             'hero_cta_text' => ['required', 'string', 'max:100'],
             'hero_cta_link' => ['required', 'string', 'max:255'],
             'theme_color' => ['required', 'string', 'max:50'],
@@ -73,10 +74,12 @@ class LandingPageBuilderController extends Controller
         ]);
 
         if ($request->hasFile('hero_image')) {
-            if ($config->hero_image_path) {
-                Storage::disk('public')->delete($config->hero_image_path);
+            if ($cloudinary->isConfigured()) {
+                $upload = $cloudinary->upload($request->file('hero_image'), 'landing');
+                $validated['hero_image_path'] = $upload['secure_url'];
+            } else {
+                $validated['hero_image_path'] = $request->file('hero_image')->store('landing', 'public');
             }
-            $validated['hero_image_path'] = $request->file('hero_image')->store('landing', 'public');
         }
 
         if (isset($validated['section_settings']) && is_array($validated['section_settings'])) {
@@ -90,6 +93,7 @@ class LandingPageBuilderController extends Controller
         unset($validated['hero_image']);
 
         $config->update($validated);
+        Cache::forget('active_theme_config');
 
         Inertia::flash('toast', [
             'type' => 'success',

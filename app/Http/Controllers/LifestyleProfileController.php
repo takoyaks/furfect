@@ -150,14 +150,32 @@ class LifestyleProfileController extends Controller
 
         $lifestyle = $user->lifestyleProfile;
 
-        // Check if locked
+        // When the lifestyle assessment is locked, allow updating only Section 6 (Pet Preferences).
         if ($lifestyle && $lifestyle->isLocked()) {
-            Inertia::flash('toast', [
-                'type' => 'error',
-                'message' => __('Your lifestyle profile is locked for 3 months to ensure matching integrity.'),
+            $validatedPreferences = $request->validate([
+                'preferred_type' => ['required', 'string', 'in:dog,cat,none'],
+                'preferred_size' => ['nullable', 'array'],
+                'preferred_size.*' => ['string', 'in:small,medium,large'],
+                'preferred_gender' => ['required', 'string', 'in:male,female,none'],
+                'preferred_coat' => ['nullable', 'array'],
+                'preferred_coat.*' => ['string'],
             ]);
 
-            return to_route('onboarding.lifestyle.edit');
+            $lifestyle->update([
+                'preferred_type' => $validatedPreferences['preferred_type'],
+                'preferred_size' => $validatedPreferences['preferred_size'] ?? [],
+                'preferred_gender' => $validatedPreferences['preferred_gender'],
+                'preferred_coat' => $validatedPreferences['preferred_coat'] ?? [],
+            ]);
+
+            $dssService->computeAllMatches($user);
+
+            Inertia::flash('toast', [
+                'type' => 'success',
+                'message' => __('Pet preferences updated successfully! Your pet matches have been refreshed.'),
+            ]);
+
+            return to_route('matches.index');
         }
 
         $validated = $request->validate([

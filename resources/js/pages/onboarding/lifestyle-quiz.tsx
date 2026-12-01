@@ -302,13 +302,12 @@ export default function LifestyleQuiz({
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        if (isLocked) {
-            return;
-        }
-        for (let s = 1; s <= LIFESTYLE_STEPS.length; s++) {
-            if (!validateStep(s)) {
-                setCurrentFormStep(s);
-                return;
+        if (!isLocked) {
+            for (let s = 1; s <= LIFESTYLE_STEPS.length; s++) {
+                if (!validateStep(s)) {
+                    setCurrentFormStep(s);
+                    return;
+                }
             }
         }
         post(route('onboarding.lifestyle.store'), {
@@ -339,10 +338,23 @@ export default function LifestyleQuiz({
                     <Alert className="bg-[#FFF78D]/60 border-[#FFBF00] text-[#283F24]">
                         <Lock className="h-4 w-4 text-[#467235]" />
                         <AlertTitle className="text-[#283F24] font-bold">Lifestyle Profile Locked</AlertTitle>
-                        <AlertDescription className="text-gray-700 text-xs">
-                            Your lifestyle profile is locked until{' '}
-                            <strong>{lockedUntil ? new Date(lockedUntil).toLocaleDateString() : ''}</strong>.
-                            Changes can only be made once every 3 months to ensure matching integrity.
+                        <AlertDescription className="text-gray-700 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <span>
+                                Your lifestyle assessment is locked until{' '}
+                                <strong>{lockedUntil ? new Date(lockedUntil).toLocaleDateString() : ''}</strong> to ensure matching integrity.
+                                You can still update your <strong>Pet Preferences</strong> anytime.
+                            </span>
+                            {currentFormStep !== 6 && (
+                                <Button
+                                    type="button"
+                                    size="sm"
+                                    variant="outline"
+                                    onClick={() => goToStep(6)}
+                                    className="shrink-0 border-[#467235] text-[#283F24] hover:bg-[#467235] hover:text-white text-xs cursor-pointer"
+                                >
+                                    Edit Pet Preferences
+                                </Button>
+                            )}
                         </AlertDescription>
                     </Alert>
                 )}
@@ -722,7 +734,7 @@ export default function LifestyleQuiz({
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div className="space-y-1.5">
                                         <Label htmlFor="preferred_type" className="text-xs font-semibold text-gray-700">Preferred Type</Label>
-                                        <Select disabled={isLocked} value={data.preferred_type} onValueChange={(val) => setData('preferred_type', val)}>
+                                        <Select value={data.preferred_type} onValueChange={(val) => setData('preferred_type', val)}>
                                             <SelectTrigger id="preferred_type" className="focus:ring-[#467235] text-xs"><SelectValue /></SelectTrigger>
                                             <SelectContent>
                                                 <SelectItem value="dog">Dog</SelectItem>
@@ -734,7 +746,7 @@ export default function LifestyleQuiz({
 
                                     <div className="space-y-1.5">
                                         <Label htmlFor="preferred_gender" className="text-xs font-semibold text-gray-700">Preferred Gender</Label>
-                                        <Select disabled={isLocked} value={data.preferred_gender} onValueChange={(val) => setData('preferred_gender', val)}>
+                                        <Select value={data.preferred_gender} onValueChange={(val) => setData('preferred_gender', val)}>
                                             <SelectTrigger id="preferred_gender" className="focus:ring-[#467235] text-xs"><SelectValue /></SelectTrigger>
                                             <SelectContent>
                                                 <SelectItem value="none">Any / No preference</SelectItem>
@@ -754,7 +766,6 @@ export default function LifestyleQuiz({
                                             <div key={sz} className="flex items-center space-x-2">
                                                 <Checkbox
                                                     id={`sz-${sz}`}
-                                                    disabled={isLocked}
                                                     checked={data.preferred_size.includes(sz)}
                                                     onCheckedChange={(checked) => handlePreferredSize(sz, !!checked)}
                                                     className="data-[state=checked]:bg-[#467235] data-[state=checked]:border-[#467235]"
@@ -782,7 +793,6 @@ export default function LifestyleQuiz({
                                             <div key={color.val} className="flex items-center space-x-1.5">
                                                 <Checkbox
                                                     id={`color-${color.val}`}
-                                                    disabled={isLocked}
                                                     checked={data.preferred_coat.includes(color.val)}
                                                     onCheckedChange={(checked) => handlePreferredCoat(color.val, !!checked)}
                                                     className="data-[state=checked]:bg-[#467235] data-[state=checked]:border-[#467235]"
@@ -833,10 +843,16 @@ export default function LifestyleQuiz({
                             ) : (
                                 <Button
                                     type="submit"
-                                    disabled={processing || isLocked}
+                                    disabled={processing}
                                     className="w-full sm:w-auto bg-[#467235] hover:bg-[#283F24] text-white font-semibold transition-all px-6 py-2.5 shadow-sm hover:shadow flex items-center justify-center gap-2 cursor-pointer"
                                 >
-                                    {processing ? 'Finding Matches...' : <>Submit &amp; View My Matches <ArrowRight className="size-4" /></>}
+                                    {processing
+                                        ? (isLocked ? 'Saving Preferences...' : 'Finding Matches...')
+                                        : (
+                                            <>
+                                                {isLocked ? 'Save Pet Preferences & View Matches' : 'Submit & View My Matches'} <ArrowRight className="size-4" />
+                                            </>
+                                        )}
                                 </Button>
                             )}
                         </CardContent>

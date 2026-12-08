@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Shelter;
 
 use App\Http\Controllers\Controller;
 use App\Models\Application;
-use App\Models\Pet;
 use App\Models\Shelter;
+use App\Services\AdoptionAnalyticsService;
 use App\Services\ReportFilterService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
@@ -16,7 +16,8 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 class ReportController extends Controller
 {
     public function __construct(
-        protected ReportFilterService $filterService
+        protected ReportFilterService $filterService,
+        protected AdoptionAnalyticsService $analytics
     ) {}
 
     /**
@@ -41,9 +42,10 @@ class ReportController extends Controller
             ->paginate(15)
             ->withQueryString();
 
-        // Pet metrics
-        $petsAvailable = Pet::where('status', 'available')->count();
-        $petsAdopted = Pet::where('status', 'adopted')->count();
+        $speciesFilter = $request->filled('species') && $request->input('species') !== 'all'
+            ? (string) $request->input('species')
+            : null;
+        $petMetrics = $this->analytics->getPetInventoryStats(null, $speciesFilter);
 
         $shelters = Shelter::all();
         $activeFilters = $this->filterService->getActiveFilterDescriptions($request);
@@ -51,10 +53,7 @@ class ReportController extends Controller
         return Inertia::render('shelter/reports/index', [
             'stats' => $stats,
             'speciesBreakdown' => $speciesBreakdown,
-            'petMetrics' => [
-                'pets_available' => $petsAvailable,
-                'pets_adopted' => $petsAdopted,
-            ],
+            'petMetrics' => $petMetrics,
             'applications' => $applications,
             'shelters' => $shelters,
             'filters' => $request->only([

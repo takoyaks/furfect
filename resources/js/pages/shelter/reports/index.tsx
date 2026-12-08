@@ -28,6 +28,8 @@ interface SpeciesBreakdown {
 interface PetMetrics {
     pets_available: number;
     pets_adopted: number;
+    pets_archived?: number;
+    total_pets?: number;
 }
 
 interface Shelter {
@@ -205,7 +207,9 @@ export default function ShelterReports({
                         </CardHeader>
                         <CardContent className="p-3.5 pt-0">
                             <div className="text-2xl font-black text-purple-700">{petMetrics.pets_available}</div>
-                            <span className="text-[10px] text-gray-400">pets seeking homes</span>
+                            <span className="text-[10px] text-gray-400">
+                                {petMetrics.pets_adopted} adopted · {petMetrics.total_pets ?? (petMetrics.pets_available + petMetrics.pets_adopted)} total
+                            </span>
                         </CardContent>
                     </Card>
                 </div>

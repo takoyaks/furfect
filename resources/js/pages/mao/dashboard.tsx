@@ -65,8 +65,10 @@ interface StatusDistribution {
 interface SpeciesStats {
     dogs_available: number;
     dogs_adopted: number;
+    dogs_archived?: number;
     cats_available: number;
     cats_adopted: number;
+    cats_archived?: number;
 }
 
 interface DssScoreDistribution {
@@ -164,8 +166,8 @@ export default function MaoDashboard({
             fontFamily: 'inherit',
         },
         labels: [
-            'Approved Adoption',
-            'Disapproved / Non-Compliant',
+            'Approved / Completed',
+            'Disapproved / Closed',
             'Awaiting MAO Statutory Audit',
             'Under Staff Review',
             'Pending Initial Intake',
@@ -259,7 +261,7 @@ export default function MaoDashboard({
                 borderRadius: 6,
             },
         },
-        colors: [THEME_COLORS.vibrantYellow, THEME_COLORS.mutedGreen],
+        colors: [THEME_COLORS.vibrantYellow, THEME_COLORS.mutedGreen, '#9CA3AF'],
         xaxis: {
             categories: ['Canines (Dogs)', 'Felines (Cats)'],
             labels: { style: { colors: '#283F24', fontSize: '11px', fontWeight: 600 } },
@@ -285,6 +287,10 @@ export default function MaoDashboard({
         {
             name: 'Adopted in Municipality',
             data: [speciesStats?.dogs_adopted || 0, speciesStats?.cats_adopted || 0],
+        },
+        {
+            name: 'Archived',
+            data: [speciesStats?.dogs_archived || 0, speciesStats?.cats_archived || 0],
         },
     ];
 

@@ -26,6 +26,13 @@ interface SpeciesBreakdown {
     cats: number;
 }
 
+interface PetMetrics {
+    pets_available: number;
+    pets_adopted: number;
+    pets_archived: number;
+    total_pets: number;
+}
+
 interface Shelter {
     id: number;
     name: string;
@@ -33,18 +40,19 @@ interface Shelter {
     contact: string;
     total_pets_count: number;
     active_pets_count: number;
+    adopted_pets_count?: number;
     status: string;
 }
 
 interface Application {
-    id: number;
+    id: number | string;
     reference_number: string;
     status: string;
-    dss_score: number;
-    submitted_at: string;
+    dss_score: number | null;
+    submitted_at: string | null;
     resolved_at: string | null;
-    adopter: { name: string; email: string };
-    pet: { name: string; species: string; shelter: { name: string } };
+    adopter: { name: string; email: string } | null;
+    pet: { name: string; species: string; shelter: { name: string } | null } | null;
 }
 
 interface PaginatedApplications {
@@ -66,6 +74,7 @@ const STATUS_BADGE: Record<string, string> = {
 export default function AdminReports({ 
     stats, 
     speciesBreakdown,
+    petMetrics,
     applications,
     shelters, 
     recentAdoptions,
@@ -74,6 +83,7 @@ export default function AdminReports({
 }: { 
     stats: Stats; 
     speciesBreakdown: SpeciesBreakdown;
+    petMetrics?: PetMetrics;
     applications: PaginatedApplications;
     shelters: Shelter[]; 
     recentAdoptions: Application[];
@@ -147,7 +157,7 @@ export default function AdminReports({
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
                     <Card className="border-gray-200/80 shadow-2xs">
                         <CardHeader className="flex flex-row items-center justify-between pb-1.5 p-3.5">
-                            <span className="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Total Apps</span>
+                            <span className="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Total Application</span>
                             <FileText className="h-4 w-4 text-gray-600" />
                         </CardHeader>
                         <CardContent className="p-3.5 pt-0">
@@ -202,20 +212,23 @@ export default function AdminReports({
 
                     <Card className="border-gray-200/80 shadow-2xs">
                         <CardHeader className="flex flex-row items-center justify-between pb-1.5 p-3.5">
-                            <span className="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Species Split</span>
+                            <span className="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Pet Inventory</span>
                             <Activity className={cn("h-4 w-4", theme.iconText)} />
                         </CardHeader>
                         <CardContent className="p-3.5 pt-0">
-                            <div className="flex items-center justify-between text-xs font-bold pt-1">
+                            <div className="text-2xl font-black text-gray-800">{petMetrics?.pets_adopted ?? 0}</div>
+                            <span className="text-[10px] text-gray-400 block">
+                                adopted · {petMetrics?.pets_available ?? 0} available ({petMetrics?.total_pets ?? 0} total)
+                            </span>
+                            <div className="flex items-center gap-2 text-[10px] font-semibold text-gray-500 mt-1">
                                 <span className="flex items-center gap-1 text-amber-700">
-                                    <Dog className="h-3.5 w-3.5" /> {speciesBreakdown.dogs}
+                                    <Dog className="h-3 w-3" /> {speciesBreakdown.dogs} apps
                                 </span>
                                 <span className="text-gray-300">|</span>
                                 <span className="flex items-center gap-1 text-sky-700">
-                                    <Cat className="h-3.5 w-3.5" /> {speciesBreakdown.cats}
+                                    <Cat className="h-3 w-3" /> {speciesBreakdown.cats} apps
                                 </span>
                             </div>
-                            <span className="text-[10px] text-gray-400 block mt-1">dogs vs cats</span>
                         </CardContent>
                     </Card>
                 </div>
@@ -353,6 +366,7 @@ export default function AdminReports({
                                         <th className="p-3">Shelter Name</th>
                                         <th className="p-3">Location</th>
                                         <th className="p-3 text-center">Active Pets</th>
+                                        <th className="p-3 text-center">Adopted Pets</th>
                                         <th className="p-3 text-center">Total Registered</th>
                                         <th className="p-3 text-center">Status</th>
                                     </tr>
@@ -363,6 +377,7 @@ export default function AdminReports({
                                             <td className="p-3 font-semibold">{shelter.name}</td>
                                             <td className="p-3 text-gray-500">{shelter.location}</td>
                                             <td className="p-3 text-center font-bold text-green-700">{shelter.active_pets_count}</td>
+                                            <td className="p-3 text-center font-bold text-blue-700">{shelter.adopted_pets_count ?? 0}</td>
                                             <td className="p-3 text-center text-gray-500">{shelter.total_pets_count}</td>
                                             <td className="p-3 text-center">
                                                 <span className={`px-2 py-0.5 rounded text-[9px] font-bold uppercase ${
@@ -424,14 +439,20 @@ export default function AdminReports({
                                                     <td className="p-3 text-gray-700">{app.adopter?.name || 'N/A'}</td>
                                                     <td className="p-3 text-gray-500">{app.pet?.shelter?.name || 'N/A'}</td>
                                                     <td className="p-3 text-center font-bold text-[#B8860B]">
-                                                        {Math.round(Number(app.dss_score || 0))}%
+                                                        {app.dss_score !== null && app.dss_score !== undefined
+                                                            ? `${Math.round(Number(app.dss_score))}%`
+                                                            : '—'}
                                                     </td>
                                                     <td className="p-3 text-center text-gray-500 whitespace-nowrap">
                                                         {finalizedDate ? new Date(finalizedDate).toLocaleDateString() : 'N/A'}
                                                     </td>
                                                     <td className="p-3 text-center">
                                                         <span className="px-2 py-0.5 rounded text-[9px] font-bold uppercase bg-green-100 text-green-700">
-                                                            {app.status === 'completed' ? 'Released' : 'Approved'}
+                                                            {app.status === 'completed'
+                                                                ? 'Released'
+                                                                : app.status === 'direct_adopted'
+                                                                ? 'Direct Adoption'
+                                                                : 'Approved'}
                                                         </span>
                                                     </td>
                                                 </tr>

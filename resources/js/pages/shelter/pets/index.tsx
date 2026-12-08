@@ -1,13 +1,15 @@
 import { Head, Link, router } from '@inertiajs/react';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { Archive, Edit3, Eye, Filter, MapPin, MoreVertical, Plus, Search, Tag, Trash2 } from 'lucide-react';
+import { useState } from 'react';
+import type { PaginatedResult } from '@/components/table-pagination';
+import { TablePagination } from '@/components/table-pagination';
 import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { useState } from 'react';
-import AppLayout from '@/layouts/app-layout';
-import { Tag, MapPin, Plus, Search, Filter, MoreVertical, Edit3, Eye, ExternalLink, Archive, Trash2 } from 'lucide-react';
 import { useThemeTemplate } from '@/hooks/use-theme-template';
+import AppLayout from '@/layouts/app-layout';
 import { cn } from '@/lib/utils';
 
 interface Pet {
@@ -26,39 +28,43 @@ interface Pet {
     shelter: { name: string };
 }
 
-export default function ShelterPetsIndex({ 
-    pets, 
-    filters 
-}: { 
-    pets: { data: Pet[]; links: any };
-    filters: any;
+export default function ShelterPetsIndex({
+    pets,
+    filters,
+}: {
+    pets: PaginatedResult<Pet>;
+    filters: { status?: string; search?: string; per_page?: string };
 }) {
     const theme = useThemeTemplate();
     const [search, setSearch] = useState(filters.search || '');
     const [status, setStatus] = useState(filters.status || 'all');
+    const [perPage, setPerPage] = useState(filters.per_page || String(pets.per_page || 10));
 
-    const applyStatusFilter = (val: string) => {
-        setStatus(val);
+    const applyFilters = (nextSearch: string, nextStatus: string, nextPerPage: string, replace = false) => {
         router.get(
             route('shelter.pets.index'),
             {
-                search: search || undefined,
-                status: val === 'all' ? '' : val,
+                search: nextSearch || undefined,
+                status: nextStatus === 'all' ? undefined : nextStatus,
+                per_page: nextPerPage,
             },
-            { preserveState: true, replace: true }
+            { preserveState: true, replace, preserveScroll: true }
         );
+    };
+
+    const applyStatusFilter = (val: string) => {
+        setStatus(val);
+        applyFilters(search, val, perPage, true);
     };
 
     const handleSearchSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        router.get(
-            route('shelter.pets.index'),
-            {
-                search: search || undefined,
-                status: status === 'all' ? '' : status,
-            },
-            { preserveState: true }
-        );
+        applyFilters(search, status, perPage);
+    };
+
+    const handlePerPageChange = (val: string) => {
+        setPerPage(val);
+        applyFilters(search, status, val, true);
     };
 
     const handleArchive = (petId: number) => {
@@ -247,6 +253,12 @@ export default function ShelterPetsIndex({
                             </tbody>
                         </table>
                     </CardContent>
+                    <TablePagination
+                        paginated={pets}
+                        itemLabel="pets"
+                        perPage={perPage}
+                        onPerPageChange={handlePerPageChange}
+                    />
                 </Card>
 
             </div>

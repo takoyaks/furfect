@@ -36,6 +36,7 @@ interface MonthlyTrend {
     month: string;
     submitted: number;
     approved: number;
+    adopted: number;
 }
 
 interface StatusDistribution {
@@ -49,15 +50,16 @@ interface StatusDistribution {
 interface SpeciesStats {
     dogs_available: number;
     dogs_adopted: number;
+    dogs_archived?: number;
     cats_available: number;
     cats_adopted: number;
+    cats_archived?: number;
 }
 
 interface PetStatusBreakdown {
     available: number;
     adopted: number;
-    pending: number;
-    other: number;
+    archived?: number;
 }
 
 interface DssScoreDistribution {
@@ -92,7 +94,7 @@ export default function ShelterDashboard({
             toolbar: { show: false },
             fontFamily: 'inherit',
         },
-        colors: [THEME_COLORS.vibrantYellow, THEME_COLORS.mutedGreen],
+        colors: [THEME_COLORS.vibrantYellow, '#5E9447', THEME_COLORS.mutedGreen],
         dataLabels: { enabled: false },
         stroke: { curve: 'smooth' as const, width: 3 },
         fill: {
@@ -133,8 +135,12 @@ export default function ShelterDashboard({
             data: monthlyTrends.map(t => t.submitted),
         },
         {
-            name: 'Adoption Complete',
+            name: 'Approved Applications',
             data: monthlyTrends.map(t => t.approved),
+        },
+        {
+            name: 'Pets Adopted',
+            data: monthlyTrends.map(t => t.adopted ?? 0),
         },
     ];
 
@@ -153,7 +159,7 @@ export default function ShelterDashboard({
             type: 'donut' as const,
             fontFamily: 'inherit',
         },
-        labels: ['Pending Staff Review', 'Under Assessment', 'Forwarded to MAO', 'Approved Adoption', 'Rejected'],
+        labels: ['Pending Staff Review', 'Under Assessment', 'Forwarded to MAO', 'Approved / Completed', 'Rejected / Closed'],
         colors: [
             THEME_COLORS.vibrantYellow,
             '#5E9447',
@@ -200,7 +206,7 @@ export default function ShelterDashboard({
                 borderRadius: 6,
             },
         },
-        colors: [THEME_COLORS.vibrantYellow, THEME_COLORS.mutedGreen],
+        colors: [THEME_COLORS.vibrantYellow, THEME_COLORS.mutedGreen, '#9CA3AF'],
         xaxis: {
             categories: ['Canines (Dogs)', 'Felines (Cats)'],
             labels: { style: { colors: '#283F24', fontSize: '11px', fontWeight: 600 } },
@@ -227,13 +233,17 @@ export default function ShelterDashboard({
             name: 'Adopted from Shelter',
             data: [speciesStats?.dogs_adopted || 0, speciesStats?.cats_adopted || 0],
         },
+        {
+            name: 'Archived',
+            data: [speciesStats?.dogs_archived || 0, speciesStats?.cats_archived || 0],
+        },
     ];
 
     // 4. Pet Status Breakdown Donut
     const petStatusValues = [
         petStatusBreakdown?.available || 0,
         petStatusBreakdown?.adopted || 0,
-        petStatusBreakdown?.pending || 0,
+        petStatusBreakdown?.archived || 0,
     ];
 
     const petStatusDonutOptions: ApexOptions = {
@@ -241,11 +251,11 @@ export default function ShelterDashboard({
             type: 'donut' as const,
             fontFamily: 'inherit',
         },
-        labels: ['Available for Matching', 'Adopted', 'Adoption Pending'],
+        labels: ['Available for Matching', 'Adopted', 'Archived'],
         colors: [
             THEME_COLORS.vibrantYellow,
             THEME_COLORS.mutedGreen,
-            THEME_COLORS.darkForestGreen,
+            '#9CA3AF',
         ],
         plotOptions: {
             pie: {
@@ -384,8 +394,8 @@ export default function ShelterDashboard({
                         },
                         {
                             title: 'Adoptions Completed',
-                            val: metrics.approved_adoptions,
-                            sub: 'Permanently rehomed animals',
+                            val: metrics.pets_adopted,
+                            sub: `${metrics.approved_adoptions} approved/completed apps`,
                             icon: CheckCircle2,
                             color: theme.iconText,
                             bgColor: theme.iconBg,

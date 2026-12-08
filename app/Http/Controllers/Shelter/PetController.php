@@ -21,7 +21,7 @@ class PetController extends Controller
      */
     public function index(Request $request): Response
     {
-        $query = Pet::with(['photos', 'shelter'])->latest();
+        $query = Pet::with(['photos', 'shelter'])->latest()->orderByDesc('id');
 
         if ($request->filled('status')) {
             $query->where('status', $request->input('status'));
@@ -38,11 +38,16 @@ class PetController extends Controller
             });
         }
 
-        $pets = $query->paginate(10)->withQueryString();
+        $perPage = (int) $request->input('per_page', 10);
+        if (! in_array($perPage, [10, 25, 50, 100], true)) {
+            $perPage = 10;
+        }
+
+        $pets = $query->paginate($perPage)->withQueryString();
 
         return Inertia::render('shelter/pets/index', [
             'pets' => $pets,
-            'filters' => $request->only(['status', 'search']),
+            'filters' => array_merge($request->only(['status', 'search']), ['per_page' => (string) $perPage]),
         ]);
     }
 

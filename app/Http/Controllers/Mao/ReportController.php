@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Mao;
 
 use App\Http\Controllers\Controller;
 use App\Models\Application;
-use App\Models\Shelter;
+use App\Services\AdoptionAnalyticsService;
 use App\Services\ReportFilterService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
@@ -16,7 +16,8 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 class ReportController extends Controller
 {
     public function __construct(
-        protected ReportFilterService $filterService
+        protected ReportFilterService $filterService,
+        protected AdoptionAnalyticsService $analytics
     ) {}
 
     /**
@@ -42,22 +43,16 @@ class ReportController extends Controller
             ->withQueryString();
 
         // Shelter statistics
-        $shelters = Shelter::withCount([
-            'pets as total_pets_count',
-            'pets as active_pets_count' => function ($q): void {
-                $q->where('status', 'available');
-            },
-        ])->get();
+        $shelters = $this->analytics->getShelterComparison();
 
         // Monthly adoption success rates
         $driver = DB::connection()->getDriverName();
         $dateExpr = $driver === 'sqlite'
-            ? "strftime('%Y-%m', resolved_at)"
-            : "DATE_FORMAT(resolved_at, '%Y-%m')";
+            ? "strftime('%Y-%m', COALESCE(released_at, resolved_at, updated_at))"
+            : "DATE_FORMAT(COALESCE(released_at, resolved_at, updated_at), '%Y-%m')";
 
         $monthlyAdoptions = Application::selectRaw("{$dateExpr} as month, count(*) as count")
-            ->where('status', 'approved')
-            ->whereNotNull('resolved_at')
+            ->whereIn('status', AdoptionAnalyticsService::APPROVED_STATUSES)
             ->groupBy('month')
             ->orderBy('month', 'desc')
             ->take(12)
@@ -68,6 +63,7 @@ class ReportController extends Controller
         return Inertia::render('mao/reports/index', [
             'stats' => $stats,
             'speciesBreakdown' => $speciesBreakdown,
+            'petMetrics' => $this->analytics->getPetInventoryStats(),
             'applications' => $applications,
             'shelters' => $shelters,
             'monthlyAdoptions' => $monthlyAdoptions,

@@ -153,7 +153,9 @@ export default function ReportFilterBar({
                             <SelectItem value="under_review">Under Review</SelectItem>
                             <SelectItem value="mao_audit">MAO Audit</SelectItem>
                             <SelectItem value="approved">Approved</SelectItem>
+                            <SelectItem value="completed">Completed / Released</SelectItem>
                             <SelectItem value="rejected">Rejected</SelectItem>
+                            <SelectItem value="unclaimed">Unclaimed</SelectItem>
                         </SelectContent>
                     </Select>
                 </div>

@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Application;
-use App\Models\Shelter;
+use App\Services\AdoptionAnalyticsService;
 use App\Services\ReportFilterService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
@@ -15,7 +15,8 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 class ReportController extends Controller
 {
     public function __construct(
-        protected ReportFilterService $filterService
+        protected ReportFilterService $filterService,
+        protected AdoptionAnalyticsService $analytics
     ) {}
 
     /**
@@ -40,24 +41,24 @@ class ReportController extends Controller
             ->paginate(15)
             ->withQueryString();
 
-        $shelters = Shelter::withCount([
-            'pets as total_pets_count',
-            'pets as active_pets_count' => function ($q): void {
-                $q->where('status', 'available');
-            },
-        ])->get();
+        $shelters = $this->analytics->getShelterComparison();
 
-        $recentAdoptions = Application::with(['adopter', 'pet.shelter'])
-            ->where('status', 'approved')
-            ->latest('resolved_at')
-            ->take(8)
-            ->get();
+        $shelterFilter = $request->filled('shelter_id') && $request->input('shelter_id') !== 'all'
+            ? (int) $request->input('shelter_id')
+            : null;
+        $speciesFilter = $request->filled('species') && $request->input('species') !== 'all'
+            ? (string) $request->input('species')
+            : null;
+
+        $petMetrics = $this->analytics->getPetInventoryStats($shelterFilter, $speciesFilter);
+        $recentAdoptions = $this->analytics->getRecentFinalizedAdoptions(12);
 
         $activeFilters = $this->filterService->getActiveFilterDescriptions($request);
 
         return Inertia::render('admin/reports/index', [
             'stats' => $stats,
             'speciesBreakdown' => $speciesBreakdown,
+            'petMetrics' => $petMetrics,
             'applications' => $applications,
             'shelters' => $shelters,
             'recentAdoptions' => $recentAdoptions,

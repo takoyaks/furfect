@@ -42,6 +42,7 @@ interface MonthlyTrend {
     month: string;
     submitted: number;
     approved: number;
+    adopted: number;
 }
 
 interface StatusDistribution {
@@ -55,8 +56,10 @@ interface StatusDistribution {
 interface SpeciesStats {
     dogs_available: number;
     dogs_adopted: number;
+    dogs_archived?: number;
     cats_available: number;
     cats_adopted: number;
+    cats_archived?: number;
 }
 
 interface ShelterComparison {
@@ -99,7 +102,7 @@ export default function AdminDashboard({
             toolbar: { show: false },
             fontFamily: 'inherit',
         },
-        colors: [THEME_COLORS.vibrantYellow, THEME_COLORS.mutedGreen],
+        colors: [THEME_COLORS.vibrantYellow, '#5E9447', THEME_COLORS.mutedGreen],
         dataLabels: { enabled: false },
         stroke: { curve: 'smooth' as const, width: 3 },
         fill: {
@@ -140,8 +143,12 @@ export default function AdminDashboard({
             data: monthlyTrends.map(t => t.submitted),
         },
         {
-            name: 'Approved Adoptions',
+            name: 'Approved Applications',
             data: monthlyTrends.map(t => t.approved),
+        },
+        {
+            name: 'Pets Adopted',
+            data: monthlyTrends.map(t => t.adopted ?? 0),
         },
     ];
 
@@ -160,7 +167,7 @@ export default function AdminDashboard({
             type: 'donut' as const,
             fontFamily: 'inherit',
         },
-        labels: ['Pending Initial', 'Under Staff Review', 'MAO Statutory Audit', 'Approved Adoption', 'Rejected / Ineligible'],
+        labels: ['Pending Initial', 'Under Staff Review', 'MAO Statutory Audit', 'Approved / Completed', 'Rejected / Closed'],
         colors: [
             THEME_COLORS.vibrantYellow,
             '#5E9447',
@@ -207,7 +214,7 @@ export default function AdminDashboard({
                 borderRadius: 6,
             },
         },
-        colors: [THEME_COLORS.vibrantYellow, THEME_COLORS.mutedGreen],
+        colors: [THEME_COLORS.vibrantYellow, THEME_COLORS.mutedGreen, '#9CA3AF'],
         xaxis: {
             categories: ['Canines (Dogs)', 'Felines (Cats)'],
             labels: { style: { colors: '#283F24', fontSize: '11px', fontWeight: 600 } },
@@ -233,6 +240,10 @@ export default function AdminDashboard({
         {
             name: 'Successfully Adopted',
             data: [speciesStats?.dogs_adopted || 0, speciesStats?.cats_adopted || 0],
+        },
+        {
+            name: 'Archived',
+            data: [speciesStats?.dogs_archived || 0, speciesStats?.cats_archived || 0],
         },
     ];
 
@@ -392,8 +403,8 @@ export default function AdminDashboard({
                         },
                         {
                             title: 'Adoptions Completed',
-                            val: metrics.approved_adoptions,
-                            sub: 'Successfully placed in homes',
+                            val: metrics.pets_adopted,
+                            sub: `${metrics.approved_adoptions} approved/completed apps`,
                             icon: CheckCircle2,
                             color: theme.iconText,
                             bgColor: theme.iconBg,

@@ -106,9 +106,9 @@ class ReportFilterService
         $cloned = clone $query;
 
         $total = $cloned->count();
-        $approved = (clone $query)->where('status', 'approved')->count();
-        $rejected = (clone $query)->where('status', 'rejected')->count();
-        $pending = (clone $query)->whereIn('status', ['pending', 'under_review', 'mao_audit'])->count();
+        $approved = (clone $query)->whereIn('status', AdoptionAnalyticsService::APPROVED_STATUSES)->count();
+        $rejected = (clone $query)->whereIn('status', AdoptionAnalyticsService::REJECTED_STATUSES)->count();
+        $pending = (clone $query)->whereIn('status', AdoptionAnalyticsService::ACTIVE_STATUSES)->count();
         $avgScore = round((float) (clone $query)->avg('dss_score'), 1);
 
         $approvalRate = $total > 0 ? round(($approved / $total) * 100, 1) : 0;

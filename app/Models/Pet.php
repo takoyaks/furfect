@@ -33,6 +33,7 @@ use Illuminate\Support\Carbon;
  * @property string|null $description
  * @property string $status
  * @property Carbon|null $listed_at
+ * @property Carbon|null $adopted_at
  */
 class Pet extends Model
 {
@@ -66,6 +67,7 @@ class Pet extends Model
         'description',
         'status',
         'listed_at',
+        'adopted_at',
     ];
 
     /**
@@ -82,6 +84,7 @@ class Pet extends Model
             'requires_no_other_pets' => 'boolean',
             'adoption_fee' => 'decimal:2',
             'listed_at' => 'datetime',
+            'adopted_at' => 'datetime',
             'intake_date' => 'date',
         ];
     }
@@ -136,6 +139,14 @@ class Pet extends Model
 
     protected static function booted(): void
     {
+        static::saving(function (Pet $pet): void {
+            if ($pet->status === 'adopted' && $pet->adopted_at === null) {
+                $pet->adopted_at = now();
+            } elseif ($pet->status === 'available') {
+                $pet->adopted_at = null;
+            }
+        });
+
         static::deleting(function (Pet $pet): void {
             foreach ($pet->photos as $photo) {
                 $photo->delete();

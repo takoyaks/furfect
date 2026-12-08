@@ -302,6 +302,12 @@ export default function LifestyleQuiz({
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
+
+        if (currentFormStep < LIFESTYLE_STEPS.length) {
+            void goToStep(currentFormStep + 1);
+
+            return;
+        }
         if (!isLocked) {
             for (let s = 1; s <= LIFESTYLE_STEPS.length; s++) {
                 if (!validateStep(s)) {
@@ -834,14 +840,19 @@ export default function LifestyleQuiz({
 
                             {currentFormStep < LIFESTYLE_STEPS.length ? (
                                 <Button
+                                    key="next-section-btn"
                                     type="button"
-                                    onClick={() => goToStep(currentFormStep + 1)}
+                                    onClick={(e) => {
+                                        e.preventDefault();
+                                        void goToStep(currentFormStep + 1);
+                                    }}
                                     className="w-full sm:w-auto bg-[#467235] hover:bg-[#283F24] text-white font-semibold transition-all px-6 py-2.5 shadow-sm flex items-center justify-center gap-2 cursor-pointer"
                                 >
                                     Next Section <ArrowRight className="size-4" />
                                 </Button>
                             ) : (
                                 <Button
+                                    key="submit-quiz-btn"
                                     type="submit"
                                     disabled={processing}
                                     className="w-full sm:w-auto bg-[#467235] hover:bg-[#283F24] text-white font-semibold transition-all px-6 py-2.5 shadow-sm hover:shadow flex items-center justify-center gap-2 cursor-pointer"

@@ -254,11 +254,11 @@ export default function PetShow({
                         </Card>
 
                         {/* ── Full 8-Factor DSS Compatibility Score Matrix ── */}
-                        {dssData ? (
+                        {/* {dssData ? (
                             <div className="space-y-2">
                                 <DssScoreCard dss={dssData} compact={false} />
                             </div>
-                        ) : null}
+                        ) : null} */}
                     </div>
 
                     {/* ── Right Column: Sticky Action Card & Quick Specs ── */}
@@ -334,7 +334,7 @@ export default function PetShow({
                                                 'Pet Unavailable'
                                             ) : (
                                                 <>
-                                                    Apply for Adoption
+                                                    Apply
                                                     <ArrowRight className="h-4 w-4" />
                                                 </>
                                             )}

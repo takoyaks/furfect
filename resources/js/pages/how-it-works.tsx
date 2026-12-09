@@ -2,11 +2,13 @@ import { Head, Link } from '@inertiajs/react';
 import AppLayout from '@/layouts/app-layout';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Sparkles, ShieldCheck, Heart, FileCheck, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ShieldCheck, Heart, FileCheck, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { AppFooter } from '@/components/app-footer';
+import { getTheme } from '@/lib/theme-templates';
 
 interface Props {
     config?: {
+        template_name?: string;
         how_it_works_steps?: { step: string; title: string; description: string }[];
         about_location?: string;
         about_hours?: string;
@@ -16,6 +18,8 @@ interface Props {
 }
 
 export default function HowItWorks({ config }: Props) {
+    const theme = getTheme(config?.template_name);
+
     const defaultSteps = [
         {
             step: '01',
@@ -40,16 +44,16 @@ export default function HowItWorks({ config }: Props) {
     ];
 
     const steps = config?.how_it_works_steps?.length ? config.how_it_works_steps : defaultSteps;
-    const icons = [FileCheck, Sparkles, Heart, ShieldCheck];
+    const icons = [FileCheck, CheckCircle2, Heart, ShieldCheck];
 
     return (
         <AppLayout breadcrumbs={[{ title: 'How It Works', href: route('how-it-works') }]}>
-            <Head title="How It Works — FurFect Match" />
+            <Head title="How It Works | FurFect Match" />
 
-            <div className="max-w-5xl mx-auto py-8 px-4 space-y-12">
+            <div className="max-w-6xl mx-auto py-8 px-4 space-y-12">
                 {/* Hero Header */}
                 <div className="text-center space-y-4 max-w-3xl mx-auto">
-                    <span className="bg-[#F5EDD7] text-[#B8860B] px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
+                    <span className={`${theme.heroBadge} px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider`}>
                         Adoption Lifecycle
                     </span>
                     <h1 className="text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight">
@@ -61,20 +65,29 @@ export default function HowItWorks({ config }: Props) {
                 </div>
 
                 {/* 4 Steps Section */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                     {steps.map((item, idx) => {
                         const Icon = icons[idx % icons.length];
                         return (
-                            <Card key={item.step || idx} className="border-gray-200 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
-                                <div className="absolute -top-3 -right-3 text-6xl font-black text-gray-100 select-none pointer-events-none">
-                                    {item.step || `0${idx + 1}`}
-                                </div>
-                                <CardContent className="p-6 space-y-3 relative">
-                                    <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-amber-100 text-[#D4A017]">
-                                        <Icon className="h-6 w-6" />
+                            <Card key={item.step || idx} className="border-gray-200 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between h-full">
+                                <CardContent className="p-5 space-y-3.5 flex flex-col h-full">
+                                    <div className="flex items-center justify-between">
+                                        <div className={`w-11 h-11 rounded-xl flex items-center justify-center ${theme.iconBg} ${theme.iconText} shadow-2xs`}>
+                                            <Icon className="h-5 w-5" />
+                                        </div>
+                                        <span className={`text-2xl lg:text-3xl font-black tracking-tight ${theme.stepNumberText} select-none`}>
+                                            {item.step || `0${idx + 1}`}
+                                        </span>
                                     </div>
-                                    <h3 className="text-lg font-bold text-gray-900">{item.title}</h3>
-                                    <p className="text-gray-600 text-sm leading-relaxed">{item.description}</p>
+                                    <div className="space-y-1.5 flex-1">
+                                        <h3 className="text-base font-bold text-gray-900 leading-snug">{item.title}</h3>
+                                        {item.description && (
+                                            <div 
+                                                className="text-gray-600 text-xs sm:text-sm leading-relaxed [&_p]:leading-relaxed [&_ul]:list-disc [&_ul]:pl-4 [&_ol]:list-decimal [&_ol]:pl-4 [&_b]:font-semibold [&_strong]:font-semibold"
+                                                dangerouslySetInnerHTML={{ __html: item.description }}
+                                            />
+                                        )}
+                                    </div>
                                 </CardContent>
                             </Card>
                         );
@@ -82,7 +95,7 @@ export default function HowItWorks({ config }: Props) {
                 </div>
 
                 {/* Key Benefits */}
-                <div className="bg-[#FDFBF7] border border-[#D4A017]/20 rounded-2xl p-8 space-y-6">
+                <div className={`${theme.cardHighlightBg} border ${theme.cardHighlightBorder} rounded-2xl p-8 space-y-6`}>
                     <h2 className="text-xl font-bold text-gray-900 text-center">Why Our Matching Process Works</h2>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         {[
@@ -100,7 +113,7 @@ export default function HowItWorks({ config }: Props) {
                             },
                         ].map((b, i) => (
                             <div key={i} className="space-y-2">
-                                <div className="flex items-center gap-2 font-semibold text-[#D4A017]">
+                                <div className={`flex items-center gap-2 font-semibold ${theme.accentText}`}>
                                     <CheckCircle2 className="h-5 w-5 shrink-0" />
                                     <span>{b.title}</span>
                                 </div>
@@ -111,19 +124,19 @@ export default function HowItWorks({ config }: Props) {
                 </div>
 
                 {/* CTA Callout */}
-                <div className="text-center bg-[#D4A017] text-white rounded-2xl p-8 space-y-4 shadow-lg">
+                <div className={`text-center ${theme.ctaBannerBg} text-white rounded-2xl p-8 space-y-4 shadow-lg`}>
                     <h2 className="text-2xl font-bold">Ready to Find Your Companion?</h2>
-                    <p className="text-amber-100 text-sm max-w-xl mx-auto">
+                    <p className="text-white/80 text-sm max-w-xl mx-auto">
                         Explore available pets at the Virac Animal Shelter or check your personal DSS compatibility matches today.
                     </p>
                     <div className="flex justify-center gap-4 pt-2">
                         <Link href={route('pets.index')}>
-                            <Button className="bg-white text-[#B8860B] hover:bg-amber-50 font-semibold gap-2">
+                            <Button className={`bg-white ${theme.ctaBannerText} hover:bg-white/90 font-semibold gap-2`}>
                                 Browse Pets <ArrowRight className="h-4 w-4" />
                             </Button>
                         </Link>
                         <Link href={route('matches.index')}>
-                            <Button variant="outline" className="border-white text-white hover:bg-white/10 font-semibold">
+                            <Button variant="outline" className="border-white text-black hover:bg-white/90 font-semibold">
                                 View My Matches
                             </Button>
                         </Link>

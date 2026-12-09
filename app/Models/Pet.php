@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Database\Factories\PetFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -18,9 +19,11 @@ use Illuminate\Support\Carbon;
  * @property int $age_years
  * @property string $gender
  * @property string $size
+ * @property string|null $coat_color
  * @property string|null $health_status
  * @property array<string>|null $temperament
  * @property string $energy_level
+ * @property string $maintenance_level
  * @property bool $requires_experience
  * @property bool $requires_yard
  * @property bool $requires_no_children
@@ -30,10 +33,11 @@ use Illuminate\Support\Carbon;
  * @property string|null $description
  * @property string $status
  * @property Carbon|null $listed_at
+ * @property Carbon|null $adopted_at
  */
 class Pet extends Model
 {
-    /** @use HasFactory<\Database\Factories\PetFactory> */
+    /** @use HasFactory<PetFactory> */
     use HasFactory;
 
     protected $fillable = [
@@ -41,21 +45,29 @@ class Pet extends Model
         'name',
         'species',
         'breed',
+        'tag_number',
+        'microchip_number',
         'age_years',
         'gender',
         'size',
+        'coat_color',
         'health_status',
         'temperament',
         'energy_level',
+        'maintenance_level',
         'requires_experience',
         'requires_yard',
         'requires_no_children',
         'requires_no_other_pets',
         'housing_compatible',
+        'housing_area',
+        'housing_notes',
+        'intake_date',
         'adoption_fee',
         'description',
         'status',
         'listed_at',
+        'adopted_at',
     ];
 
     /**
@@ -72,6 +84,8 @@ class Pet extends Model
             'requires_no_other_pets' => 'boolean',
             'adoption_fee' => 'decimal:2',
             'listed_at' => 'datetime',
+            'adopted_at' => 'datetime',
+            'intake_date' => 'date',
         ];
     }
 
@@ -89,6 +103,14 @@ class Pet extends Model
     public function photos(): HasMany
     {
         return $this->hasMany(PetPhoto::class)->orderBy('sort_order');
+    }
+
+    /**
+     * @return HasMany<PetPhoto, $this>
+     */
+    public function videos(): HasMany
+    {
+        return $this->hasMany(PetPhoto::class)->where('media_type', 'video');
     }
 
     /**
@@ -113,5 +135,22 @@ class Pet extends Model
     public function matchScores(): HasMany
     {
         return $this->hasMany(DssMatchScore::class);
+    }
+
+    protected static function booted(): void
+    {
+        static::saving(function (Pet $pet): void {
+            if ($pet->status === 'adopted' && $pet->adopted_at === null) {
+                $pet->adopted_at = now();
+            } elseif ($pet->status === 'available') {
+                $pet->adopted_at = null;
+            }
+        });
+
+        static::deleting(function (Pet $pet): void {
+            foreach ($pet->photos as $photo) {
+                $photo->delete();
+            }
+        });
     }
 }

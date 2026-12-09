@@ -17,7 +17,7 @@ class PetController extends Controller
      */
     public function index(Request $request): Response
     {
-        $query = Pet::with(['photos', 'shelter'])->latest();
+        $query = Pet::with(['photos', 'shelter'])->latest()->orderByDesc('id');
 
         if ($request->filled('status')) {
             $query->where('status', $request->input('status'));
@@ -25,32 +25,57 @@ class PetController extends Controller
 
         if ($request->filled('search')) {
             $search = $request->input('search');
-            $query->where('name', 'like', "%{$search}%")
-                  ->orWhere('breed', 'like', "%{$search}%");
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                    ->orWhere('breed', 'like', "%{$search}%")
+                    ->orWhere('tag_number', 'like', "%{$search}%")
+                    ->orWhere('microchip_number', 'like', "%{$search}%")
+                    ->orWhere('housing_area', 'like', "%{$search}%");
+            });
         }
 
-        $pets = $query->paginate(10)->withQueryString();
+        $perPageInput = (string) $request->input('per_page', 'all');
+
+        if (in_array($perPageInput, ['10', '25', '50', '100'], true)) {
+            $perPage = (int) $perPageInput;
+            $perPageFilter = (string) $perPage;
+        } else {
+            $perPage = max(1, (clone $query)->count());
+            $perPageFilter = 'all';
+        }
+
+        $pets = $query->paginate($perPage)->withQueryString();
         $shelters = Shelter::where('status', 'active')->get();
 
         return Inertia::render('admin/pets/index', [
             'pets' => $pets,
             'shelters' => $shelters,
-            'filters' => $request->only(['status', 'search']),
+            'filters' => array_merge($request->only(['status', 'search']), ['per_page' => $perPageFilter]),
         ]);
     }
 
     /**
-     * Delete/Archive a pet.
+     * Archive or permanently delete a pet listing.
      */
-    public function destroy(int $id): RedirectResponse
+    public function destroy(Request $request, int $id): RedirectResponse
     {
         $pet = Pet::findOrFail($id);
-        $pet->update(['status' => 'archived']);
 
-        Inertia::flash('toast', [
-            'type' => 'info',
-            'message' => __('Pet listing archived successfully.')
-        ]);
+        if ($request->input('action') === 'delete' || $request->boolean('force_delete')) {
+            $pet->delete();
+
+            Inertia::flash('toast', [
+                'type' => 'success',
+                'message' => __('Pet listing permanently deleted.'),
+            ]);
+        } else {
+            $pet->update(['status' => 'archived']);
+
+            Inertia::flash('toast', [
+                'type' => 'info',
+                'message' => __('Pet listing archived successfully.'),
+            ]);
+        }
 
         return back();
     }

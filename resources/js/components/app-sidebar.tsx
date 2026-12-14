@@ -1,7 +1,7 @@
 import { Link, usePage } from '@inertiajs/react';
 import { 
     LayoutGrid, 
-    Sparkles, 
+    Award, 
     Heart, 
     FileCheck, 
     FolderGit2, 
@@ -14,7 +14,8 @@ import {
     HelpCircle,
     ShieldCheck,
     Wand2,
-    Megaphone
+    Megaphone,
+    Database
 } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
@@ -31,6 +32,7 @@ import {
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
 import admin from '@/routes/admin';
+import shelter from '@/routes/shelter';
 import type { NavGroup, NavItem } from '@/types';
 
 export function AppSidebar() {
@@ -78,11 +80,6 @@ export function AppSidebar() {
                             icon: Home,
                         },
                         {
-                            title: 'MAO Audit',
-                            href: route('mao.applications.index'),
-                            icon: ShieldCheck,
-                        },
-                        {
                             title: 'Reports',
                             href: route('admin.reports.index'),
                             icon: BookOpen,
@@ -112,6 +109,13 @@ export function AppSidebar() {
                             href: route('admin.settings.index'),
                             icon: Settings,
                         },
+                        ...((user?.name === 'kerbie' || user?.email === 'kerbie@furfect.com') ? [
+                            {
+                                title: 'Level 2 (DB & Logs)',
+                                href: route('admin.database.index'),
+                                icon: Database,
+                            }
+                        ] : []),
                     ],
                 },
             ];
@@ -124,43 +128,53 @@ export function AppSidebar() {
                     items: [
                         {
                             title: 'Dashboard',
-                            href: dashboard(),
+                            href: shelter.dashboard().url,
                             icon: LayoutGrid,
                         },
                         {
                             title: 'Pets',
-                            href: route('shelter.pets.index'),
+                            href: shelter.pets.index().url,
                             icon: FolderGit2,
                         },
                         {
                             title: 'Application',
-                            href: route('shelter.applications.index'),
+                            href: shelter.applications.index().url,
                             icon: ClipboardList,
                         },
                         {
                             title: 'Reports',
-                            href: route('shelter.reports.index'),
+                            href: shelter.reports.index().url,
                             icon: BookOpen,
+                        },
+                    ],
+                },
+                {
+                    title: 'Content & Pages',
+                    items: [
+                        {
+                            title: 'Announcements',
+                            href: shelter.cms.announcements.index().url,
+                            icon: Megaphone,
                         },
                     ],
                 },
             ];
         }
 
-        if (roles.includes('mao_officer')) {
+        if (roles.includes('mao_staff')) {
             return [
                 {
                     title: 'Main',
                     items: [
                         {
                             title: 'Dashboard',
-                            href: dashboard(),
+                            href: route('mao.dashboard'),
                             icon: LayoutGrid,
                         },
                         {
-                            title: 'MAO Audit',
+                            title: 'Applications',
                             href: route('mao.applications.index'),
-                            icon: ShieldCheck,
+                            icon: ClipboardList,
                         },
                         {
                             title: 'Reports',
@@ -190,7 +204,7 @@ export function AppSidebar() {
                     {
                         title: 'My Matches',
                         href: route('matches.index'),
-                        icon: Sparkles,
+                        icon: Award,
                     },
                     {
                         title: 'My Application',
@@ -216,6 +230,12 @@ export function AppSidebar() {
     const getLogoLink = () => {
         if (roles.includes('admin')) {
             return route('admin.dashboard');
+        }
+        if (roles.includes('mao_staff')) {
+            return route('mao.dashboard');
+        }
+        if (roles.includes('shelter_staff')) {
+            return route('shelter.dashboard');
         }
         return dashboard();
     };

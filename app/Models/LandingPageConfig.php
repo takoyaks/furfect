@@ -2,7 +2,10 @@
 
 namespace App\Models;
 
+use App\Traits\DeletesMediaAssets;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * @property int $id
@@ -24,6 +27,8 @@ use Illuminate\Database\Eloquent\Model;
  */
 class LandingPageConfig extends Model
 {
+    use DeletesMediaAssets;
+
     protected $fillable = [
         'template_name',
         'hero_title',
@@ -48,6 +53,18 @@ class LandingPageConfig extends Model
             'section_settings' => 'array',
             'how_it_works_steps' => 'array',
         ];
+    }
+
+    /**
+     * Get the hero image full URL.
+     *
+     * @return Attribute<string|null, string|null>
+     */
+    protected function heroImagePath(): Attribute
+    {
+        return Attribute::make(
+            get: fn (?string $value) => $value ? (str_starts_with($value, 'http://') || str_starts_with($value, 'https://') ? $value : (str_starts_with($value, '/storage/') ? $value : Storage::url($value))) : null,
+        );
     }
 
     /**
@@ -103,5 +120,24 @@ class LandingPageConfig extends Model
                 ],
             ]
         );
+    }
+
+    protected static function booted(): void
+    {
+        static::updating(function (LandingPageConfig $config): void {
+            if ($config->isDirty('hero_image_path')) {
+                $oldHero = $config->getRawOriginal('hero_image_path');
+                if ($oldHero) {
+                    static::deleteStoredMedia($oldHero);
+                }
+            }
+        });
+
+        static::deleting(function (LandingPageConfig $config): void {
+            $hero = $config->getRawOriginal('hero_image_path');
+            if ($hero) {
+                static::deleteStoredMedia($hero);
+            }
+        });
     }
 }

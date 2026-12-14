@@ -7,6 +7,9 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useState } from 'react';
 import AppLayout from '@/layouts/app-layout';
+import { Search, Building, MapPin, Phone, Mail, Filter, Plus } from 'lucide-react';
+import { useThemeTemplate } from '@/hooks/use-theme-template';
+import { cn } from '@/lib/utils';
 
 interface Shelter {
     id: number;
@@ -25,6 +28,7 @@ export default function AdminShelters({
     shelters: { data: Shelter[]; links: any };
     filters: any;
 }) {
+    const theme = useThemeTemplate();
     const [search, setSearch] = useState(filters.search || '');
     const [isAddOpen, setIsAddOpen] = useState(false);
     const [editingShelter, setEditingShelter] = useState<Shelter | null>(null);
@@ -82,9 +86,9 @@ export default function AdminShelters({
                     </div>
                     
                     <Dialog open={isAddOpen} onOpenChange={setIsAddOpen}>
-                        <DialogTrigger asChild>
-                            <Button className="bg-[#D4A017] hover:bg-[#B8860B] text-white font-semibold">
-                                + Add Shelter
+                        <DialogTrigger>
+                            <Button className={cn("text-white font-semibold flex items-center gap-1.5", theme.primaryButton)}>
+                                <Plus className="size-4" /> Add Shelter
                             </Button>
                         </DialogTrigger>
                         <DialogContent>
@@ -95,23 +99,23 @@ export default function AdminShelters({
                             <form onSubmit={handleAddShelter} className="space-y-4">
                                 <div className="space-y-1">
                                     <Label htmlFor="add-name">Shelter Name</Label>
-                                    <Input id="add-name" value={data.name} onChange={e => setData('name', e.target.value)} required />
+                                    <Input id="add-name" value={data.name} onChange={e => setData('name', e.target.value)} required leftIcon={<Building className="size-4 text-gray-500" />} />
                                 </div>
                                 <div className="space-y-1">
                                     <Label htmlFor="add-type">Shelter Type</Label>
-                                    <Input id="add-type" value={data.type} onChange={e => setData('type', e.target.value)} required />
+                                    <Input id="add-type" value={data.type} onChange={e => setData('type', e.target.value)} required leftIcon={<Building className="size-4 text-gray-500" />} />
                                 </div>
                                 <div className="space-y-1">
                                     <Label htmlFor="add-location">Location / Address</Label>
-                                    <Input id="add-location" value={data.location} onChange={e => setData('location', e.target.value)} required />
+                                    <Input id="add-location" value={data.location} onChange={e => setData('location', e.target.value)} required leftIcon={<MapPin className="size-4 text-gray-500" />} />
                                 </div>
                                 <div className="space-y-1">
                                     <Label htmlFor="add-contact">Contact Number</Label>
-                                    <Input id="add-contact" value={data.contact} onChange={e => setData('contact', e.target.value)} required />
+                                    <Input id="add-contact" value={data.contact} onChange={e => setData('contact', e.target.value)} required leftIcon={<Phone className="size-4 text-gray-500" />} />
                                 </div>
                                 <div className="space-y-1">
                                     <Label htmlFor="add-email">Email Address</Label>
-                                    <Input id="add-email" type="email" value={data.email} onChange={e => setData('email', e.target.value)} />
+                                    <Input id="add-email" type="email" value={data.email} onChange={e => setData('email', e.target.value)} leftIcon={<Mail className="size-4 text-gray-500" />} />
                                 </div>
                                 <div className="space-y-1">
                                     <Label htmlFor="add-status">Status</Label>
@@ -123,7 +127,7 @@ export default function AdminShelters({
                                         </SelectContent>
                                     </Select>
                                 </div>
-                                <Button type="submit" disabled={processing} className="w-full bg-[#D4A017] hover:bg-[#B8860B] text-white">Add Shelter</Button>
+                                <Button type="submit" disabled={processing} className={cn("w-full text-white", theme.primaryButton)}>Add Shelter</Button>
                             </form>
                         </DialogContent>
                     </Dialog>
@@ -138,9 +142,10 @@ export default function AdminShelters({
                                     placeholder="Search shelters by name or location..." 
                                     value={search} 
                                     onChange={e => setSearch(e.target.value)}
+                                    leftIcon={<Search className="size-4 text-gray-500" />}
                                 />
                             </div>
-                            <Button type="submit" variant="secondary">Filter</Button>
+                            <Button type="submit" variant="secondary" className="flex items-center gap-1.5"><Filter className="size-4" /> Filter</Button>
                         </form>
                     </CardHeader>
                     <CardContent className="p-0 border-t border-gray-100 overflow-x-auto">
@@ -158,7 +163,21 @@ export default function AdminShelters({
                             </thead>
                             <tbody className="divide-y divide-gray-100 text-gray-700">
                                 {shelters.data.map(s => (
-                                    <tr key={s.id} className="hover:bg-gray-50/20">
+                                    <tr
+                                        key={s.id}
+                                        onClick={() => {
+                                            setEditingShelter(s);
+                                            setData({
+                                                name: s.name,
+                                                type: s.type,
+                                                location: s.location,
+                                                contact: s.contact,
+                                                email: s.email || '',
+                                                status: s.status,
+                                            });
+                                        }}
+                                        className="hover:bg-amber-50/40 cursor-pointer transition-colors"
+                                    >
                                         <td className="p-3 font-semibold">{s.name}</td>
                                         <td className="p-3 text-gray-500">{s.type}</td>
                                         <td className="p-3 text-gray-500">{s.location}</td>
@@ -171,11 +190,11 @@ export default function AdminShelters({
                                                 {s.status}
                                             </span>
                                         </td>
-                                        <td className="p-3 space-x-2">
+                                        <td className="p-3 space-x-2" onClick={(e) => e.stopPropagation()}>
                                             <Button 
                                                 variant="ghost" 
                                                 size="sm" 
-                                                className="text-xs text-[#D4A017]"
+                                                className={cn("text-xs", theme.iconText)}
                                                 onClick={() => {
                                                     setEditingShelter(s);
                                                     setData({
@@ -216,23 +235,23 @@ export default function AdminShelters({
                         <form onSubmit={handleEditShelter} className="space-y-4">
                             <div className="space-y-1">
                                 <Label htmlFor="edit-name">Shelter Name</Label>
-                                <Input id="edit-name" value={data.name} onChange={e => setData('name', e.target.value)} required />
+                                <Input id="edit-name" value={data.name} onChange={e => setData('name', e.target.value)} required leftIcon={<Building className="size-4 text-gray-500" />} />
                             </div>
                             <div className="space-y-1">
                                 <Label htmlFor="edit-type">Shelter Type</Label>
-                                <Input id="edit-type" value={data.type} onChange={e => setData('type', e.target.value)} required />
+                                <Input id="edit-type" value={data.type} onChange={e => setData('type', e.target.value)} required leftIcon={<Building className="size-4 text-gray-500" />} />
                             </div>
                             <div className="space-y-1">
                                 <Label htmlFor="edit-location">Location / Address</Label>
-                                <Input id="edit-location" value={data.location} onChange={e => setData('location', e.target.value)} required />
+                                <Input id="edit-location" value={data.location} onChange={e => setData('location', e.target.value)} required leftIcon={<MapPin className="size-4 text-gray-500" />} />
                             </div>
                             <div className="space-y-1">
                                 <Label htmlFor="edit-contact">Contact Number</Label>
-                                <Input id="edit-contact" value={data.contact} onChange={e => setData('contact', e.target.value)} required />
+                                <Input id="edit-contact" value={data.contact} onChange={e => setData('contact', e.target.value)} required leftIcon={<Phone className="size-4 text-gray-500" />} />
                             </div>
                             <div className="space-y-1">
                                 <Label htmlFor="edit-email">Email Address</Label>
-                                <Input id="edit-email" type="email" value={data.email} onChange={e => setData('email', e.target.value)} />
+                                <Input id="edit-email" type="email" value={data.email} onChange={e => setData('email', e.target.value)} leftIcon={<Mail className="size-4 text-gray-500" />} />
                             </div>
                             <div className="space-y-1">
                                 <Label htmlFor="edit-status">Status</Label>
@@ -244,7 +263,7 @@ export default function AdminShelters({
                                     </SelectContent>
                                 </Select>
                             </div>
-                            <Button type="submit" disabled={processing} className="w-full bg-[#D4A017] hover:bg-[#B8860B] text-white">Save Changes</Button>
+                            <Button type="submit" disabled={processing} className={cn("w-full text-white", theme.primaryButton)}>Save Changes</Button>
                         </form>
                     </DialogContent>
                 </Dialog>

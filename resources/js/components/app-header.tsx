@@ -1,5 +1,6 @@
 import { Link, usePage } from '@inertiajs/react';
-import { Home as HomeIcon, Heart, Sparkles, FileCheck, HelpCircle, Info, Menu } from 'lucide-react';
+import { Home as HomeIcon, Heart, FileCheck, HelpCircle, Info, Menu, Award } from 'lucide-react';
+import { NotificationCenter } from '@/components/notification-center';
 import AppLogo from '@/components/app-logo';
 import AppLogoIcon from '@/components/app-logo-icon';
 import { Breadcrumbs } from '@/components/breadcrumbs';
@@ -26,6 +27,7 @@ import {
 import { UserMenuContent } from '@/components/user-menu-content';
 import { useCurrentUrl } from '@/hooks/use-current-url';
 import { useInitials } from '@/hooks/use-initials';
+import { useThemeTemplate } from '@/hooks/use-theme-template';
 import { cn } from '@/lib/utils';
 import { dashboard, login, register } from '@/routes';
 import type { BreadcrumbItem, NavItem } from '@/types';
@@ -38,12 +40,16 @@ const activeItemStyles =
     'text-neutral-900 dark:bg-neutral-800 dark:text-neutral-100';
 
 export function AppHeader({ breadcrumbs = [] }: Props) {
+    const theme = useThemeTemplate();
     const page = usePage();
-    const { auth } = page.props;
+    const auth = (page.props as any)?.auth;
     const getInitials = useInitials();
     const { isCurrentUrl, whenCurrentUrl } = useCurrentUrl();
 
-    const mainNavItems: NavItem[] = auth.user
+    const roles = (auth?.user?.roles as string[]) || [];
+    const isStaffOrAdminOrMao = roles.some((r) => ['admin', 'shelter_staff', 'mao_staff'].includes(r));
+
+    const mainNavItems: NavItem[] = auth?.user
         ? [
               {
                   title: 'Home',
@@ -58,7 +64,7 @@ export function AppHeader({ breadcrumbs = [] }: Props) {
               {
                   title: 'My Matches',
                   href: route('matches.index'),
-                  icon: Sparkles,
+                  icon: Award,
               },
             //   {
             //       title: 'How It Works',
@@ -75,6 +81,13 @@ export function AppHeader({ breadcrumbs = [] }: Props) {
                   href: route('application.show'),
                   icon: FileCheck,
               },
+              ...(!isStaffOrAdminOrMao ? [
+                  {
+                      title: 'History',
+                      href: route('history.index'),
+                      icon: Award,
+                  },
+              ] : []),
           ]
         : [
               {
@@ -100,7 +113,7 @@ export function AppHeader({ breadcrumbs = [] }: Props) {
           ];
 
     return (
-        <>
+        <header className="print:hidden">
             <div className="border-b border-sidebar-border/80">
                 <div className="mx-auto flex h-16 items-center px-4 md:max-w-7xl">
                     {/* Mobile Menu */}
@@ -135,7 +148,7 @@ export function AppHeader({ breadcrumbs = [] }: Props) {
                                                     className="flex items-center space-x-2 font-medium"
                                                 >
                                                     {item.icon && (
-                                                        <item.icon className="h-5 w-5" />
+                                                        <item.icon className={cn("h-5 w-5 transition-colors", isCurrentUrl(item.href) ? theme.sidebarActiveIcon : theme.sidebarInactiveIcon)} />
                                                     )}
                                                     <span>{item.title}</span>
                                                 </Link>
@@ -156,41 +169,38 @@ export function AppHeader({ breadcrumbs = [] }: Props) {
                     </Link>
 
                     {/* Desktop Navigation */}
-                    <div className="ml-6 hidden h-full items-center space-x-6 lg:flex">
-                        <NavigationMenu className="flex h-full items-stretch">
-                            <NavigationMenuList className="flex h-full items-stretch space-x-2">
-                                {mainNavItems.map((item, index) => (
-                                    <NavigationMenuItem
-                                        key={index}
-                                        className="relative flex h-full items-center"
-                                    >
-                                        <Link
-                                            href={item.href}
-                                            className={cn(
-                                                navigationMenuTriggerStyle(),
-                                                whenCurrentUrl(
-                                                    item.href,
-                                                    activeItemStyles,
-                                                ),
-                                                'h-9 cursor-pointer px-3',
-                                            )}
-                                        >
-                                            {item.icon && (
-                                                <item.icon className="mr-2 h-4 w-4" />
-                                            )}
-                                            {item.title}
-                                        </Link>
-                                        {isCurrentUrl(item.href) && (
-                                            <div className="absolute bottom-0 left-0 h-0.5 w-full translate-y-px bg-black dark:bg-white"></div>
-                                        )}
-                                    </NavigationMenuItem>
-                                ))}
-                            </NavigationMenuList>
-                        </NavigationMenu>
+                    <div className="ml-6 hidden h-full items-center space-x-1 lg:flex">
+                        {mainNavItems.map((item, index) => (
+                            <Link
+                                key={index}
+                                href={item.href}
+                                className={cn(
+                                    navigationMenuTriggerStyle(),
+                                    whenCurrentUrl(
+                                        item.href,
+                                        activeItemStyles,
+                                    ),
+                                    'relative h-9 cursor-pointer px-3 flex items-center',
+                                )}
+                            >
+                                {item.icon && (
+                                    <item.icon className={cn("mr-2 h-4 w-4 transition-colors", isCurrentUrl(item.href) ? theme.sidebarActiveIcon : theme.sidebarInactiveIcon)} />
+                                )}
+                                <span>{item.title}</span>
+                                {isCurrentUrl(item.href) && (
+                                    <div
+                                        className="absolute bottom-0 left-0 h-0.5 w-full translate-y-px rounded-full"
+                                        style={{ backgroundColor: theme.primaryColor }}
+                                    ></div>
+                                )}
+                            </Link>
+                        ))}
                     </div>
 
                     <div className="ml-auto flex items-center space-x-2">
                         {auth.user ? (
+                            <>
+                            <NotificationCenter />
                             <DropdownMenu>
                                 <DropdownMenuTrigger asChild>
                                     <Button
@@ -212,6 +222,7 @@ export function AppHeader({ breadcrumbs = [] }: Props) {
                                     <UserMenuContent user={auth.user} />
                                 </DropdownMenuContent>
                             </DropdownMenu>
+                            </>
                         ) : (
                             <div className="flex items-center gap-2">
                                 <Link href={login()}>
@@ -220,7 +231,7 @@ export function AppHeader({ breadcrumbs = [] }: Props) {
                                     </Button>
                                 </Link>
                                 <Link href={register()}>
-                                    <Button size="sm" className="text-xs font-semibold bg-[#D4A017] hover:bg-[#B8860B] text-white shadow-xs">
+                                    <Button size="sm" className={cn("text-xs font-semibold text-white shadow-xs", theme.primaryButton)}>
                                         Register
                                     </Button>
                                 </Link>
@@ -236,6 +247,6 @@ export function AppHeader({ breadcrumbs = [] }: Props) {
                     </div>
                 </div>
             )}
-        </>
+        </header>
     );
 }

@@ -5,7 +5,6 @@ import { Badge } from '@/components/ui/badge';
 import { Check, ShieldAlert, Award, Calendar, Phone, Heart, MapPin, BadgeCheck, Zap, CheckCircle2, ArrowRight, ZoomIn, X, Eye, HelpCircle, Play, Video } from 'lucide-react';
 import { useState } from 'react';
 import AppLayout from '@/layouts/app-layout';
-import { DssScoreCard } from '@/components/dss-score-card';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { EnergyMaintenanceGuideDialog } from '@/components/energy-maintenance-guide-dialog';
 import { formatVideoDuration } from '@/lib/video-helper';
@@ -106,8 +105,6 @@ export default function PetShow({
         if (isViewOnlyMode) return;
         router.post(route('saved-pets.toggle'), { pet_id: pet.id }, { preserveScroll: true });
     };
-
-    const totalScore = dssData ? Math.round(Number(dssData.total_score) || 0) : null;
 
     const breadcrumbs = userRoles.includes('admin')
         ? [{ title: 'Admin Pets', href: route('admin.pets.index') }, { title: pet.name, href: '#' }]
@@ -272,14 +269,6 @@ export default function PetShow({
                                         <CardTitle className="text-xl font-bold text-gray-900">{pet.name}</CardTitle>
                                         <CardDescription className="text-xs text-gray-500 capitalize">{pet.species} &bull; {pet.shelter.name}</CardDescription>
                                     </div>
-                                    {totalScore !== null && (
-                                        <div className="text-right">
-                                            <div className="inline-flex items-center gap-1 font-black text-xl text-[#B8860B] bg-[#F5EDD7] px-3 py-1 rounded-xl border border-[#D4A017]/30 shadow-xs">
-                                                {totalScore}%
-                                            </div>
-                                            <span className="text-[10px] font-bold text-gray-500 block uppercase tracking-wider mt-0.5">DSS Match</span>
-                                        </div>
-                                    )}
                                 </div>
 
                                 {dssData?.fast_track_eligible && (

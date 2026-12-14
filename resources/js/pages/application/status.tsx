@@ -206,9 +206,6 @@ export default function ApplicationStatus({
                                     <Award className="h-3.5 w-3.5" />
                                     Pet History
                                 </Link>
-                                <span className="font-bold text-base text-[#D4A017] bg-[#F5EDD7] px-3 py-1 rounded-xl">
-                                    {Math.round(Number(application.dss_score))}% Match
-                                </span>
                             </div>
                             <span className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${
                                 application.status === 'completed'
@@ -659,8 +656,8 @@ export default function ApplicationStatus({
                                                 <div className="h-40 bg-gray-100 relative overflow-hidden">
                                                     <img src={recPhoto} alt={rec.pet.name} className="w-full h-full object-cover" />
                                                     <div className="absolute top-2 right-2">
-                                                        <span className="inline-flex items-center gap-1 font-black text-xs text-[#B8860B] bg-white/95 px-2 py-0.5 rounded-lg shadow-sm border border-amber-200">
-                                                            {Math.round(rec.total_score)}% Match
+                                                        <span className="inline-flex items-center gap-1 font-bold text-xs text-[#B8860B] bg-white/95 px-2 py-0.5 rounded-lg shadow-sm border border-amber-200">
+                                                            Recommended Match
                                                         </span>
                                                     </div>
                                                     {rec.fast_track_eligible && (

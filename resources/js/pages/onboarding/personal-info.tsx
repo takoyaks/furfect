@@ -36,7 +36,6 @@ import { CameraCaptureModal } from '@/components/camera-capture-modal';
 import { IdDocumentInspectorModal } from '@/components/id-document-inspector-modal';
 import { DEFAULT_AGREEMENT_CONTENT } from '@/config/agreement-content';
 import {
-    ADOPTION_INTENTION_OPTIONS,
     ADOPTION_REASON_OPTIONS,
     OTHER_OPTION_SENTINEL,
     PET_OWNERSHIP_HISTORY_OPTIONS,
@@ -66,7 +65,6 @@ interface Profile {
     previous_pet_notes?: string;
     surrendered_pet?: boolean;
     adoption_reason?: string;
-    adoption_reason_text?: string;
     pet_stay?: string;
     draft_step?: number;
     profile_completed_at?: string | null;
@@ -94,7 +92,6 @@ const FIELD_STEP_MAP: Record<string, number> = {
     previous_pet_notes: 3,
     surrendered_pet: 3,
     adoption_reason: 4,
-    adoption_reason_text: 4,
     terms_read: 5,
     info_confirmed: 5,
 };
@@ -219,7 +216,6 @@ export default function PersonalInfo({
         previous_pet_notes: initialLocalDraft?.data?.previous_pet_notes ?? profile?.previous_pet_notes ?? '',
         surrendered_pet: initialLocalDraft?.data?.surrendered_pet ?? profile?.surrendered_pet ?? false,
         adoption_reason: initialLocalDraft?.data?.adoption_reason ?? profile?.adoption_reason ?? 'Companionship',
-        adoption_reason_text: initialLocalDraft?.data?.adoption_reason_text ?? profile?.adoption_reason_text ?? '',
         pet_stay: initialLocalDraft?.data?.pet_stay ?? profile?.pet_stay ?? 'inside',
         terms_read: Boolean(initialLocalDraft?.data?.terms_read ?? false),
         info_confirmed: Boolean(initialLocalDraft?.data?.info_confirmed ?? false),
@@ -242,11 +238,6 @@ export default function PersonalInfo({
     const [isOtherPrevPet, setIsOtherPrevPet] = useState<boolean>(() => {
         const notes = initialData.previous_pet_notes;
         return Boolean(notes && !PREVIOUS_PET_HISTORY_OPTIONS.includes(notes as any));
-    });
-
-    const [isOtherAdoptionText, setIsOtherAdoptionText] = useState<boolean>(() => {
-        const txt = initialData.adoption_reason_text;
-        return Boolean(txt && !ADOPTION_INTENTION_OPTIONS.includes(txt as any));
     });
 
     const { data, setData, post, processing, errors } = useForm(initialData);
@@ -310,7 +301,6 @@ export default function PersonalInfo({
                 formData.append('previous_pet_notes', data.previous_pet_notes || '');
                 formData.append('surrendered_pet', data.surrendered_pet ? '1' : '0');
                 formData.append('adoption_reason', data.adoption_reason || '');
-                formData.append('adoption_reason_text', data.adoption_reason_text || '');
                 formData.append('pet_stay', data.pet_stay || 'inside');
                 if (hasNewFront && data.id_document) {
                     formData.append('id_document', data.id_document);
@@ -397,7 +387,6 @@ export default function PersonalInfo({
         data.previous_pet_notes,
         data.surrendered_pet,
         data.adoption_reason,
-        data.adoption_reason_text,
         data.terms_read,
         data.info_confirmed,
     ]);
@@ -432,9 +421,6 @@ export default function PersonalInfo({
             }
         } else if (step === 4) {
             if (!data.adoption_reason) newErrors.adoption_reason = 'Please select a primary reason for adoption.';
-            if (!data.adoption_reason_text.trim()) {
-                newErrors.adoption_reason_text = 'Please select or enter why you want to adopt.';
-            }
         } else if (step === 5) {
             if (!data.terms_read) newErrors.terms_read = 'You must agree to the adoption terms and conditions.';
             if (!data.info_confirmed) newErrors.info_confirmed = 'You must confirm that all information provided is accurate.';
@@ -499,14 +485,6 @@ export default function PersonalInfo({
         : PREVIOUS_PET_HISTORY_OPTIONS.includes(data.previous_pet_notes as any)
             ? data.previous_pet_notes
             : data.previous_pet_notes
-                ? OTHER_OPTION_SENTINEL
-                : '';
-
-    const adoptionReasonTextDropdownValue = isOtherAdoptionText
-        ? OTHER_OPTION_SENTINEL
-        : ADOPTION_INTENTION_OPTIONS.includes(data.adoption_reason_text as any)
-            ? data.adoption_reason_text
-            : data.adoption_reason_text
                 ? OTHER_OPTION_SENTINEL
                 : '';
 
@@ -1139,48 +1117,6 @@ export default function PersonalInfo({
                                     </Select>
                                     {mergedError('adoption_reason') && <p className="text-red-500 text-xs">{mergedError('adoption_reason')}</p>}
                                 </div>
-
-                                <div className="space-y-2.5">
-                                    <Label htmlFor="adoption_reason_text_select" className="text-xs font-semibold text-gray-700">
-                                        Why do you want to adopt? *
-                                    </Label>
-                                    <Select
-                                        value={adoptionReasonTextDropdownValue}
-                                        onValueChange={(val) => {
-                                            if (val === OTHER_OPTION_SENTINEL) {
-                                                setIsOtherAdoptionText(true);
-                                                if (ADOPTION_INTENTION_OPTIONS.includes(data.adoption_reason_text as any)) {
-                                                    setData('adoption_reason_text', '');
-                                                }
-                                            } else {
-                                                setIsOtherAdoptionText(false);
-                                                setData('adoption_reason_text', val);
-                                            }
-                                        }}
-                                    >
-                                        <SelectTrigger id="adoption_reason_text_select" className="focus:ring-[#467235]">
-                                            <SelectValue placeholder="Select an adoption intention statement" />
-                                        </SelectTrigger>
-                                        <SelectContent>
-                                            {ADOPTION_INTENTION_OPTIONS.map((option) => (
-                                                <SelectItem key={option} value={option}>{option}</SelectItem>
-                                            ))}
-                                            <SelectItem value={OTHER_OPTION_SENTINEL}>Others (Please specify)</SelectItem>
-                                        </SelectContent>
-                                    </Select>
-
-                                    {isOtherAdoptionText && (
-                                        <Textarea
-                                            id="adoption_reason_text"
-                                            value={data.adoption_reason_text}
-                                            onChange={(e) => setData('adoption_reason_text', e.target.value)}
-                                            rows={3}
-                                            placeholder="In your own words, why do you think you'd provide a loving, responsible home?"
-                                            className="focus-visible:ring-[#467235] text-xs"
-                                        />
-                                    )}
-                                    {mergedError('adoption_reason_text') && <p className="text-red-500 text-xs">{mergedError('adoption_reason_text')}</p>}
-                                </div>
                             </CardContent>
                         </Card>
                     )}
@@ -1219,7 +1155,6 @@ export default function PersonalInfo({
                                         </div>
                                         <p className="text-gray-700">{formatPetOwnershipHistory(data.had_pets_before)}</p>
                                         <p className="text-gray-500 truncate">Reason: {data.adoption_reason}</p>
-                                        <p className="text-gray-500 truncate">{data.adoption_reason_text || '—'}</p>
                                     </div>
                                 </div>
 

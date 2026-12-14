@@ -89,11 +89,32 @@ export const ADOPTION_REASON_OPTIONS = [
     { value: 'Other', label: 'Other' },
 ] as const;
 
-export const ADOPTION_INTENTION_OPTIONS = [
-    'I want to give a rescued shelter pet a safe, loving, and permanent home.',
-    'I am looking for a loyal daily companion to share my home and routine with.',
-    'Our family is ready to welcome and care for a new pet together.',
-    'I want to adopt a companion to support my mental and emotional well-being.',
-    'I want a companion pet to keep my current pet company.',
-    'I have the time, space, and financial capacity to responsibly care for a pet.',
+export const OCCUPATION_OPTIONS = [
+    'Student',
+    'Teacher / Educator',
+    'Healthcare Worker (Nurse / Doctor / Allied Health)',
+    'Government Employee',
+    'Private / Office Employee',
+    'BPO / Call Center Agent',
+    'IT / Software Professional',
+    'Engineer / Architect',
+    'Business Owner / Entrepreneur',
+    'Freelancer / Self-Employed',
+    'OFW / Seafarer',
+    'Homemaker / Stay-at-Home',
+    'Retired',
+    'Unemployed',
+] as const;
+
+export const HOUSEHOLD_SIZE_OPTIONS = [
+    { value: 1, label: '1 person (Living alone)' },
+    { value: 2, label: '2 people' },
+    { value: 3, label: '3 people' },
+    { value: 4, label: '4 people' },
+    { value: 5, label: '5 people' },
+    { value: 6, label: '6 people' },
+    { value: 7, label: '7 people' },
+    { value: 8, label: '8 people' },
+    { value: 9, label: '9 people' },
+    { value: 10, label: '10 or more people' },
 ] as const;

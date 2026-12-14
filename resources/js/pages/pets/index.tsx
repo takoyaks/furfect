@@ -34,12 +34,10 @@ export default function PetsIndex({
     pets, 
     filters,
     savedPetIds = [],
-    dssScores = {}
 }: { 
     pets: { data: Pet[]; links: any; meta?: any; current_page: number; last_page: number };
     filters: any;
     savedPetIds: number[];
-    dssScores: Record<number, number>;
 }) {
     const { systemSettings } = usePage().props as any;
     const pricingEnabled = systemSettings?.pricing_enabled ?? false;
@@ -304,7 +302,6 @@ export default function PetsIndex({
                                 const photo = pet.photos?.find(p => p.is_primary)?.photo_path || '/placeholder-pet.png';
                                 const hasVideo = pet.photos?.some(p => p.media_type === 'video');
                                 const isSaved = savedPetIds.includes(pet.id);
-                                const score = dssScores[pet.id];
 
                                 return (
                                     <Card key={pet.id} className="border-gray-200 overflow-hidden shadow hover:shadow-md transition flex flex-col justify-between">
@@ -338,12 +335,6 @@ export default function PetsIndex({
                                                 >
                                                     <Heart className={`h-4.5 w-4.5 ${isSaved ? 'fill-red-500 text-red-500' : 'text-gray-600'}`} />
                                                 </button>
-
-                                                {score !== undefined && (
-                                                    <div className="absolute bottom-3 left-3 bg-[#D4A017] text-white text-[10px] font-bold px-2 py-0.5 rounded flex items-center gap-1 shadow-xs pointer-events-none">
-                                                        {Math.round(score)}% Match
-                                                    </div>
-                                                )}
                                             </div>
 
                                             <div className="p-4 space-y-3">

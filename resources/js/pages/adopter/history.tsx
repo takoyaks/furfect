@@ -232,12 +232,6 @@ export default function AdopterHistoryPage({
                                                                 </CardDescription>
                                                             </div>
                                                         </div>
-
-                                                        <div className="text-right">
-                                                            <span className="inline-flex items-center gap-1 text-xs font-black text-[#B8860B] bg-[#F5EDD7] px-2.5 py-1 rounded-xl border border-amber-200">
-                                                                {Math.round(parseFloat(app.dss_score))}% Match
-                                                            </span>
-                                                        </div>
                                                     </div>
                                                 </CardHeader>
 
@@ -352,9 +346,6 @@ export default function AdopterHistoryPage({
                                                     </div>
 
                                                     <div className="flex flex-col items-end gap-2 shrink-0">
-                                                        <span className="inline-flex items-center gap-1 text-xs font-bold text-[#B8860B] bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200">
-                                                            {Math.round(parseFloat(app.dss_score))}% Match
-                                                        </span>
                                                         <Link
                                                             href={route('application.show', { id: app.id })}
                                                             className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), "text-xs h-7 px-2.5 border-gray-200")}

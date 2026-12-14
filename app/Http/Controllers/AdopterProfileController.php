@@ -242,7 +242,7 @@ class AdopterProfileController extends Controller
             'previous_pet_notes' => ['nullable', 'string', 'max:2000'],
             'surrendered_pet' => ['required', 'boolean'],
             'adoption_reason' => ['required', 'string', 'max:100'],
-            'adoption_reason_text' => ['required', 'string', 'max:2000'],
+            'adoption_reason_text' => ['nullable', 'string', 'max:2000'],
             'pet_stay' => ['required', 'string', 'in:inside,outdoors,both'],
             'terms_read' => ['required', 'accepted'],
             'info_confirmed' => ['required', 'accepted'],

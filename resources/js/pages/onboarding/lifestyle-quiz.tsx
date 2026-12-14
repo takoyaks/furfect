@@ -21,7 +21,13 @@ import {
     Loader2,
 } from 'lucide-react';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { WORK_SCHEDULE_OPTIONS, normalizeWorkSchedule } from '@/lib/lifestyle-labels';
+import {
+    HOUSEHOLD_SIZE_OPTIONS,
+    OCCUPATION_OPTIONS,
+    OTHER_OPTION_SENTINEL,
+    WORK_SCHEDULE_OPTIONS,
+    normalizeWorkSchedule,
+} from '@/lib/lifestyle-labels';
 
 interface Lifestyle {
     housing_type?: string;
@@ -135,6 +141,10 @@ export default function LifestyleQuiz({
     const [currentFormStep, setCurrentFormStep] = useState<number>(() =>
         clampStep(initialLocalDraft?.step ?? lifestyle?.draft_step ?? 1)
     );
+    const [isOtherOccupation, setIsOtherOccupation] = useState<boolean>(() => {
+        const occ = initialLocalDraft?.data?.occupation ?? lifestyle?.occupation ?? '';
+        return Boolean(occ && !OCCUPATION_OPTIONS.includes(occ as any));
+    });
     const [stepErrors, setStepErrors] = useState<Record<string, string>>({});
     const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
     const isInitialMount = useRef(true);
@@ -262,7 +272,7 @@ export default function LifestyleQuiz({
             if (!data.has_aircon) newErrors.has_aircon = 'Please select your ventilation/air conditioning setup.';
             if (!data.outdoor_access) newErrors.outdoor_access = 'Please select your outdoor access.';
         } else if (step === 2) {
-            if (!data.occupation.trim()) newErrors.occupation = 'Please state your occupation.';
+            if (!data.occupation.trim()) newErrors.occupation = 'Please select or specify your occupation.';
             if (!data.activity_level) newErrors.activity_level = 'Please select your activity level.';
             if (!data.work_schedule) newErrors.work_schedule = 'Please select your daily schedule.';
             if (data.work_schedule === 'others' && !data.work_schedule_other.trim()) {
@@ -330,6 +340,16 @@ export default function LifestyleQuiz({
             },
         });
     };
+
+    const occupationDropdownValue = isOtherOccupation
+        ? OTHER_OPTION_SENTINEL
+        : OCCUPATION_OPTIONS.includes(data.occupation as any)
+            ? data.occupation
+            : data.occupation
+                ? OTHER_OPTION_SENTINEL
+                : '';
+
+    const householdSizeDropdownValue = String(Math.min(10, Math.max(1, Number(data.household_size) || 1)));
 
     const mergedError = (key: string) => stepErrors[key] || (errors as Record<string, string>)[key];
     const progressPercent = (currentFormStep / LIFESTYLE_STEPS.length) * 100;
@@ -503,16 +523,44 @@ export default function LifestyleQuiz({
                                 <CardDescription className="text-xs">Share your occupation, activity pace, and typical daily schedule.</CardDescription>
                             </CardHeader>
                             <CardContent className="p-5 sm:p-6 space-y-4">
-                                <div className="space-y-1.5">
-                                    <Label htmlFor="occupation" className="text-xs font-semibold text-gray-700">Occupation *</Label>
-                                    <Input
-                                        id="occupation"
+                                <div className="space-y-2">
+                                    <Label htmlFor="occupation_select" className="text-xs font-semibold text-gray-700">Occupation *</Label>
+                                    <Select
                                         disabled={isLocked}
-                                        value={data.occupation}
-                                        onChange={(e) => setData('occupation', e.target.value)}
-                                        placeholder="e.g. Teacher, Nurse, Freelancer, Student, Business Owner"
-                                        className="focus-visible:ring-[#467235] text-xs"
-                                    />
+                                        value={occupationDropdownValue}
+                                        onValueChange={(val) => {
+                                            if (val === OTHER_OPTION_SENTINEL) {
+                                                setIsOtherOccupation(true);
+                                                if (OCCUPATION_OPTIONS.includes(data.occupation as any)) {
+                                                    setData('occupation', '');
+                                                }
+                                            } else {
+                                                setIsOtherOccupation(false);
+                                                setData('occupation', val);
+                                            }
+                                        }}
+                                    >
+                                        <SelectTrigger id="occupation_select" className="focus:ring-[#467235] text-xs">
+                                            <SelectValue placeholder="Select your occupation" />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            {OCCUPATION_OPTIONS.map((option) => (
+                                                <SelectItem key={option} value={option}>{option}</SelectItem>
+                                            ))}
+                                            <SelectItem value={OTHER_OPTION_SENTINEL}>Others (Please specify)</SelectItem>
+                                        </SelectContent>
+                                    </Select>
+
+                                    {isOtherOccupation && (
+                                        <Input
+                                            id="occupation"
+                                            disabled={isLocked}
+                                            value={data.occupation}
+                                            onChange={(e) => setData('occupation', e.target.value)}
+                                            placeholder="Please specify your occupation"
+                                            className="focus-visible:ring-[#467235] text-xs"
+                                        />
+                                    )}
                                     {mergedError('occupation') && <p className="text-red-500 text-xs">{mergedError('occupation')}</p>}
                                 </div>
 
@@ -586,15 +634,20 @@ export default function LifestyleQuiz({
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div className="space-y-1.5">
                                         <Label htmlFor="household_size" className="text-xs font-semibold text-gray-700">Household Members *</Label>
-                                        <Input
-                                            id="household_size"
-                                            type="number"
-                                            min="1"
+                                        <Select
                                             disabled={isLocked}
-                                            value={data.household_size}
-                                            onChange={(e) => setData('household_size', parseInt(e.target.value, 10) || 1)}
-                                            className="focus-visible:ring-[#467235] text-xs"
-                                        />
+                                            value={householdSizeDropdownValue}
+                                            onValueChange={(val) => setData('household_size', parseInt(val, 10))}
+                                        >
+                                            <SelectTrigger id="household_size" className="focus:ring-[#467235] text-xs">
+                                                <SelectValue placeholder="Select number of household members" />
+                                            </SelectTrigger>
+                                            <SelectContent>
+                                                {HOUSEHOLD_SIZE_OPTIONS.map((opt) => (
+                                                    <SelectItem key={opt.value} value={String(opt.value)}>{opt.label}</SelectItem>
+                                                ))}
+                                            </SelectContent>
+                                        </Select>
                                         {mergedError('household_size') && <p className="text-red-500 text-xs">{mergedError('household_size')}</p>}
                                     </div>
                                     <div className="space-y-1.5">

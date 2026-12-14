@@ -163,7 +163,7 @@ export default function Home({ config, featuredPets = [], announcements = [], st
                                             ? `Adoption Approved for ${activeApplication.pet?.name || 'your pet'}! Cert: ${activeApplication.certificate_number || 'Pending'}`
                                             : activeApplication.status === 'mao_audit'
                                             ? `Application for ${activeApplication.pet?.name || 'your pet'} is undergoing MAO Final Compliance Audit.`
-                                            : `Application submitted for ${activeApplication.pet?.name || 'your pet'} with a DSS match score of ${Math.round(activeApplication.dss_score)}%.`}
+                                            : `Application submitted for ${activeApplication.pet?.name || 'your pet'}. Your application is being reviewed by the shelter.`}
                                     </h2>
                                     <p className="text-xs text-gray-600">
                                         {activeApplication.status === 'approved'

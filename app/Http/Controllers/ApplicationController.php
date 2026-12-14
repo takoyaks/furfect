@@ -142,7 +142,7 @@ class ApplicationController extends Controller
             stage: 'submission',
             action: 'reapplied_alternative_match',
             title: 'Application Submitted for Selected Pet',
-            description: "Application submitted for {$pet->name} with DSS match score of {$dssResult['total_score']}%. AHWS initial screening window scheduled for 3 days.",
+            description: "Application submitted for {$pet->name}. AHWS initial screening window scheduled for 3 days.",
             actor: $user,
             metadata: [
                 'dss_score' => $dssResult['total_score'],
@@ -322,7 +322,7 @@ class ApplicationController extends Controller
             stage: 'submitted',
             action: 'application_submitted',
             title: 'Adoption Application Submitted',
-            description: "Application successfully submitted with an automated DSS Compatibility Score of {$dssScoreValue}%. AHWS initial screening window scheduled for 3 days.".($fastTrackEligible ? ' Fast-track screening recommended.' : ''),
+            description: 'Application successfully submitted. AHWS initial screening window scheduled for 3 days.'.($fastTrackEligible ? ' Fast-track screening recommended.' : ''),
             actor: $user,
             metadata: [
                 'dss_score' => $dssScoreValue,
